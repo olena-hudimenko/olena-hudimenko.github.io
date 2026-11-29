@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кількість речовини — розв’язуємо задачі</title>
+<style>
+:root{--bg:#f5f8fc;--card:#fff;--tx:#1b2733;--mu:#5b6b7b;--pr:#1f6feb;--ok:#1a8f4c;--no:#c93c3c;--bd:#d8e1ea;--hl:#e8f1ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161d;--card:#18212b;--tx:#e6edf4;--mu:#9aa9b8;--pr:#5b9bff;--ok:#4cc88a;--no:#ff7b7b;--bd:#2c3a48;--hl:#1c2b40;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161d;--card:#18212b;--tx:#e6edf4;--mu:#9aa9b8;--pr:#5b9bff;--ok:#4cc88a;--no:#ff7b7b;--bd:#2c3a48;--hl:#1c2b40;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.2rem;margin:1.2em 0 .5em}
+.sub{color:var(--mu);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.fm div{background:var(--hl);border-radius:10px;padding:8px 10px;font-size:.95rem}
+.fm b{display:block;font-size:1.05rem}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:7px 13px;cursor:pointer;font:inherit;font-size:.9rem}
+.tabs button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.prog{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.sc{font-size:.85rem;color:var(--mu);margin-top:3px}
+.q{margin:0 0 8px;font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text]{width:130px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.btn{border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit;background:var(--pr);color:#fff}
+.btn.g{background:var(--hl);color:var(--tx)}
+.opt{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;cursor:pointer}
+.fb{margin-top:8px;font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.ex{margin-top:8px;padding:8px 10px;background:var(--hl);border-radius:8px;font-size:.95rem;display:none}
+.card.done{border-color:var(--ok)}
+.calc .row{margin:6px 0}select{padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+#out{margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px}
+#out div{background:var(--hl);padding:8px;border-radius:8px}
+.tt{display:flex;justify-content:space-between;align-items:center}
+</style></head><body><div class="w">
+<div class="tt"><div><h1>⚗️ Кількість речовини</h1><p class="sub">Інтерактивні задачі · 8 клас · уроки 3–8</p></div><span style="font-size:2rem">🦫</span></div>
+
+<div class="card"><b>Карта формул</b> (N<sub>A</sub> = 6,02·10<sup>23</sup> моль<sup>−1</sup>, V<sub>m</sub> = 22,4 л/моль за н. у.)
+<div class="fm" style="margin-top:8px">
+<div>Частинки<b>n = N / N<sub>A</sub></b>N = n · N<sub>A</sub></div>
+<div>Маса<b>n = m / M</b>m = n · M</div>
+<div>Об’єм газу<b>n = V / V<sub>m</sub></b>V = n · V<sub>m</sub></div>
+<div>Закон Гей-Люссака<b>V₁ : V₂ = коефіцієнти</b>тільки для газів, однакові умови</div></div>
+<p class="sub" style="margin:8px 0 0">Моль — «міст» між масою, кількістю частинок та об’ємом. M чисельно дорівнює M<sub>r</sub>. Кількість моль атомів = індекс × n(речовини).</p></div>
+
+<div class="card calc"><b>🧮 Калькулятор для перевірки</b>
+<div class="row"><span>M речовини, г/моль:</span><input type="text" id="cM" value="18" inputmode="decimal"></div>
+<div class="row"><select id="cK"><option value="n">n, моль</option><option value="m">m, г</option><option value="N">N, ×10²³</option><option value="V">V, л (газ, н. у.)</option></select><input type="text" id="cV" placeholder="значення" inputmode="decimal"><button class="btn" onclick="calc()">Порахувати</button></div>
+<div id="out"></div></div>
+
+<div class="bar"><div class="tabs" id="tabs"></div><div class="prog"><i id="pb"></i></div><div class="sc" id="sc"></div></div>
+<div id="list"></div>
+<div class="card" id="fin" style="display:none;text-align:center"><b style="font-size:1.2rem">🎉 Усі задачі розв’язано!</b><p id="finTx"></p></div>
+</div>
+<script>
+var T=["Частинки та моль","Молярна маса","Об’єм газів","Закон об’ємних відношень"];
+var Q=[
+[0,"В 1 чайній ложці води приблизно 0,28 моль. Скільки молекул води? (у ×10²³)","n",1.69,.02,"",
+"N = n·N<sub>A</sub>","N = 0,28 · 6,02·10²³ = 1,69·10²³ молекул."],
+[0,"У склянці води 9,03·10²³ молекул. Яка кількість речовини води? (моль)","n",1.5,.01,"",
+"n = N / N<sub>A</sub>","n = 9,03·10²³ / 6,02·10²³ = 1,5 моль."],
+[0,"Скільки моль атомів Гідрогену міститься у 15 моль води H₂O?","n",30,.01,"",
+"Індекс біля H — 2.","2 · 15 = 30 моль."],
+[0,"Скільки моль атомів Оксигену в 5 моль CO₂?","n",10,.01,"",
+"Індекс біля O — 2.","2 · 5 = 10 моль."],
+[0,"Скільки атомів Феруму в залізі кількістю 0,5 моль? (у ×10²³)","n",3.01,.02,"",
+"N = n·N<sub>A</sub>","0,5 · 6,02·10²³ = 3,01·10²³."],
+[0,"Балон містить 1,806·10²⁴ молекул водню. Яка кількість речовини H₂? (моль)","n",3,.01,"",
+"Запиши 1,806·10²⁴ = 18,06·10²³.","n = 18,06·10²³ / 6,02·10²³ = 3 моль."],
+[1,"Обчисли молярну масу Fe₂(SO₄)₃ (г/моль), A<sub>r</sub>(Fe)=56.","n",400,.01,"",
+"2·56 + 3·(32 + 4·16)","112 + 3·96 = 112 + 288 = 400 г/моль."],
+[1,"У баночці напою 0,102 моль цукру C₁₂H₂₂O₁₁. Яка його маса? (г)","n",34.9,.02,"",
+"Спочатку M: 12·12 + 22 + 11·16.","M = 342 г/моль; m = 0,102 · 342 ≈ 34,9 г."],
+[1,"Маса 0,028 моль невідомого металу — 3,024 г. Що це за метал?","mc",1,0,["Срібло Ag (108)","Мідь Cu (63,5)","Алюміній Al (27)","Золото Au (197)"],
+"M = m / n","M = 3,024 / 0,028 = 108 г/моль → срібло Ag."],
+[1,"Яка кількість речовини CO₂ у зразку масою 1,1 г? (моль)","n",0.025,.02,"",
+"M(CO₂) = 44 г/моль.","n = 1,1 / 44 = 0,025 моль."],
+[1,"31·10²³ атомів Натрію. Яка їх маса? (г)","n",118.4,.02,"",
+"Спочатку n = N/N<sub>A</sub>, потім m = n·M (M = 23).","n = 31/6,02 ≈ 5,15 моль; m = 5,15 · 23 ≈ 118,4 г."],
+[1,"У пляшці оцту 90 г оцтової кислоти CH₃COOH. Скільки молекул? (у ×10²³)","n",9.03,.02,"",
+"M = 60 г/моль → n → N.","n = 90/60 = 1,5 моль; N = 1,5 · 6,02·10²³ = 9,03·10²³."],
+[1,"Де більше молекул: у 100 г кисню O₂ чи у 100 г озону O₃?","mc",0,0,["У кисні","В озоні","Однаково"],
+"N = m·N<sub>A</sub> / M. У кого менша M?","M(O₂)=32, M(O₃)=48. Менша молярна маса → більше молей → більше молекул: у кисні (18,8·10²³ проти 12,5·10²³)."],
+[2,"Який об’єм (л, н. у.) займає 0,3 моль вуглекислого газу?","n",6.72,.01,"",
+"V = n·V<sub>m</sub>","0,3 · 22,4 = 6,72 л."],
+[2,"Яка кількість речовини азоту в 6,72 л (н. у.)? (моль)","n",0.3,.01,"",
+"n = V / V<sub>m</sub>","6,72 / 22,4 = 0,3 моль."],
+[2,"Який об’єм (л, н. у.) займає 40 г кисню?","n",28,.01,"",
+"n = m/M, потім V = n·V<sub>m</sub>.","n = 40/32 = 1,25 моль; V = 1,25 · 22,4 = 28 л."],
+[2,"Де більше молекул водню: у 3 г чи у 3 л (н. у.)?","mc",0,0,["У 3 г","У 3 л","Однаково"],
+"Переведи обидва у моль.","3 г → 1,5 моль; 3 л → 3/22,4 ≈ 0,13 моль. Більше у 3 г."],
+[2,"На 100 л води потрібно 48 мл хлору (н. у.). Скільки молекул? (у ×10²¹)","n",1.29,.03,"",
+"48 мл = 0,048 л.","n = 0,048/22,4 ≈ 0,00214 моль; N ≈ 1,29·10²¹."],
+[2,"Який об’єм (л, н. у.) займають 112 г SO₂?","n",39.2,.01,"",
+"M(SO₂) = 64 г/моль.","n = 112/64 = 1,75 моль; V = 1,75 · 22,4 = 39,2 л."],
+[2,"Який об’єм (л, н. у.) суміші з 14 г азоту та 1 г гелію?","n",16.8,.01,"",
+"Додай кількості речовини: N₂ (M=28), He (M=4).","0,5 + 0,25 = 0,75 моль; V = 0,75 · 22,4 = 16,8 л."],
+[2,"1,204·10²³ молекул газу мають масу 7,6 г. Який це газ?","mc",0,0,["F₂","Cl₂","N₂","O₂"],
+"n = N/N<sub>A</sub> → M = m/n.","n = 0,2 моль; M = 7,6/0,2 = 38 г/моль → F₂."],
+[3,"Який об’єм кисню (л) потрібен для згоряння 5 л H₂S? 2H₂S + 3O₂ = 2SO₂ + 2H₂O","n",7.5,.01,"",
+"Склади пропорцію: 5 / 2 = x / 3.","x = 5·3/2 = 7,5 л."],
+[3,"Який об’єм кисню (м³) потрібен для спалювання 8,4 м³ метану CH₄? (CH₄ + 2O₂ = CO₂ + 2H₂O)","n",16.8,.01,"",
+"Співвідношення CH₄ : O₂ = 1 : 2.","8,4 · 2 = 16,8 м³."],
+[3,"Озонатор виробив 2,4 л озону (3O₂ = 2O₃). Скільки л кисню перетворено? ","n",3.6,.01,"",
+"O₂ : O₃ = 3 : 2.","x = 2,4 · 3/2 = 3,6 л."],
+[3,"N₂ + 3H₂ = 2NH₃. Скільки л водню потрібно для 10 л азоту?","n",30,.01,"",
+"N₂ : H₂ = 1 : 3.","10 · 3 = 30 л."],
+[3,"Спалили 2 об’єми вуглеводню C<sub>x</sub>H<sub>y</sub>: утворилось 4 об’єми CO₂ і 6 об’ємів H₂O. Формула?","mc",1,0,["C₂H₄","C₂H₆","C₃H₆","C₄H₆"],
+"2C<sub>x</sub>H<sub>y</sub> + O₂ = 4CO₂ + 6H₂O. Порахуй атоми C і H.","2x = 4 → x = 2; 2y = 12 → y = 6. Формула C₂H₆ (етан)."],
+[3,"3Cl₂ + 2NH₃ = 6HCl + N₂. Скільки л азоту утвориться з 6 л NH₃?","n",3,.01,"",
+"NH₃ : N₂ = 2 : 1.","6 / 2 = 3 л."]
+];
+var cur=0,st={},nmax=Q.length;
+var tabs=document.getElementById("tabs");
+T.forEach(function(t,i){var b=document.createElement("button");b.textContent=(i+3)+". "+t;b.onclick=function(){cur=i;render()};tabs.appendChild(b)});
+function pn(s){return parseFloat(String(s).replace(",",".").replace(/\s/g,""))}
+function render(){
+ Array.prototype.forEach.call(tabs.children,function(b,i){b.className=i==cur?"on":""});
+ var L=document.getElementById("list");L.innerHTML="";
+ Q.forEach(function(q,id){if(q[0]!=cur)return;
+  var c=document.createElement("div");c.className="card"+(st[id]?" done":"");
+  var h='<p class="q">'+(id+1)+'. '+q[1]+'</p>';
+  if(q[2]=="mc"){q[5].forEach(function(o,k){h+='<button class="opt" onclick="pick('+id+','+k+')">'+o+'</button>'})}
+  else h+='<div class="row"><input type="text" id="i'+id+'" inputmode="decimal" placeholder="відповідь"><button class="btn" onclick="chk('+id+')">Перевірити</button></div>';
+  h+='<div class="row" style="margin-top:8px"><button class="btn g" onclick="sh('+id+',0)">💡 Підказка</button><button class="btn g" onclick="sh('+id+',1)">Розв’язання</button></div>';
+  h+='<div class="fb" id="f'+id+'"></div><div class="ex" id="h'+id+'"></div><div class="ex" id="s'+id+'"></div>';
+  c.innerHTML=h;L.appendChild(c);
+  document.getElementById("h"+id).innerHTML="💡 "+q[6];document.getElementById("s"+id).innerHTML=q[7];
+  if(st[id]==1)fb(id,true)});
+ upd()}
+function sh(id,k){var e=document.getElementById((k?"s":"h")+id);e.style.display=e.style.display=="block"?"none":"block"}
+function fb(id,ok){var f=document.getElementById("f"+id);f.className="fb "+(ok?"ok":"no");f.textContent=ok?"✅ Правильно!":"❌ Спробуй ще — глянь підказку."}
+function set(id,ok){if(ok)st[id]=1;fb(id,ok);if(ok)document.getElementById("f"+id).closest(".card").classList.add("done");upd()}
+function chk(id){var v=pn(document.getElementById("i"+id).value),q=Q[id];
+ set(id,!isNaN(v)&&Math.abs(v-q[3])<=Math.abs(q[3])*q[4]+1e-9)}
+function pick(id,k){set(id,k==Q[id][3])}
+function upd(){var d=Object.keys(st).length;document.getElementById("pb").style.width=d/nmax*100+"%";
+ document.getElementById("sc").textContent="Розв’язано: "+d+" з "+nmax;
+ var f=document.getElementById("fin");f.style.display=d==nmax?"block":"none";
+ document.getElementById("finTx").textContent="Ти впорався з усіма типами задач: N, m, V та об’ємні відношення."}
+function calc(){var M=pn(document.getElementById("cM").value),v=pn(document.getElementById("cV").value),k=document.getElementById("cK").value,n;
+ if(isNaN(M)||isNaN(v)){document.getElementById("out").innerHTML="<div>Введи числа</div>";return}
+ n=k=="n"?v:k=="m"?v/M:k=="N"?v/6.02:v/22.4;
+ var f=function(x){return +x.toPrecision(4)};
+ document.getElementById("out").innerHTML="<div>n = "+f(n)+" моль</div><div>m = "+f(n*M)+" г</div><div>N = "+f(n*6.02)+"·10²³</div><div>V = "+f(n*22.4)+" л (н. у.)</div>"}
+render();
+</script></body></html>
