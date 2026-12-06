@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дефіцит і черги доби «застою» — практична робота</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#1b2a4a;--muted:#5a6785;--red:#b3201f;--line:#cfd6e2;--ok:#1f7a4d;--okbg:#e3f3ea;--bad:#b3201f;--badbg:#fbe6e5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12182a;--card:#1b2338;--ink:#e6eaf4;--muted:#9aa6c2;--line:#34405e;--ok:#5fd39a;--okbg:#173a2b;--bad:#ff8a87;--badbg:#3d1f23;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12182a;--card:#1b2338;--ink:#e6eaf4;--muted:#9aa6c2;--line:#34405e;--ok:#5fd39a;--okbg:#173a2b;--bad:#ff8a87;--badbg:#3d1f23;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "PT Sans",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 16px 56px}
+header{background:#b3201f;color:#fff;border-radius:8px;padding:22px 20px;margin-bottom:18px}
+h1{font:700 25px/1.25 "PT Serif",Georgia,serif;margin:0 0 6px}
+header p{margin:0;opacity:.92;font-size:16px}
+input[type=text],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 10px}
+textarea{min-height:120px;resize:vertical}
+.nm{display:block;margin-bottom:18px;font-size:15px;color:var(--muted)}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px}
+h2{font:700 20px/1.3 "PT Serif",Georgia,serif;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+h2 i{font:700 15px "PT Sans",sans-serif;font-style:normal;background:var(--red);color:#fff;border-radius:50%;min-width:26px;height:26px;display:inline-grid;place-items:center;flex:none}
+.hint{color:var(--muted);margin:0 0 12px;font-size:15px}
+.case{border-left:4px solid var(--red);padding:2px 0 2px 12px;margin:0 0 10px;font-size:16px}
+.case p{margin:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-radius:6px;border:1px solid transparent}
+.row .lbl{flex:0 0 170px;font-weight:700}
+.row select{flex:1 1 260px;width:auto}
+.ok{background:var(--okbg);border-color:var(--ok)}
+.bad{background:var(--badbg);border-color:var(--bad)}
+ol{list-style:none;margin:0;padding:0}
+.od li{display:flex;gap:10px;align-items:center;padding:9px 10px;margin-bottom:6px;border:1px solid var(--line);border-radius:6px}
+.od .tx{flex:1}
+.od li.ok{border-color:var(--ok)}.od li.bad{border-color:var(--bad)}
+.mv{display:flex;gap:4px}
+.mv button{padding:2px 10px;font-size:16px}
+button{font:700 15px "PT Sans",sans-serif;color:var(--card);background:var(--ink);border:0;border-radius:6px;padding:9px 16px;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.st{padding:10px;border-radius:6px;margin-bottom:8px;border:1px solid transparent}
+.st p{margin:0 0 6px}
+.st label{margin-right:16px;cursor:pointer}
+.opt{display:block;padding:7px 10px;margin-bottom:4px;border-radius:6px;cursor:pointer}
+.why{font-size:15px;color:var(--muted);margin-top:6px}
+.res{margin-top:10px;font-weight:700;min-height:1.5em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chips button{font-weight:400}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.total strong{font:700 28px "PT Serif",Georgia,serif}
+#out{display:none;margin-top:12px;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+footer button{font-weight:400;padding:5px 12px;margin:0 3px}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-bottom:14px}
+.bar span{display:block;height:100%;background:var(--red);border-radius:4px}
+.step{color:var(--muted);font-weight:700;margin-bottom:6px}
+.ad{font-size:21px;line-height:1.75;letter-spacing:.01em}
+.ad main{max-width:640px}
+.ad h2{font-size:24px}
+.ad .hint,.ad .case,.ad .why,.ad .opt{font-size:inherit}
+.ad button{font-size:19px;min-height:52px;padding:10px 22px}
+.ad .opt{padding:14px;border:1px solid var(--line);margin-bottom:10px}
+.ad .st label{display:inline-block;margin:0 10px 8px 0;padding:10px 20px;border:1px solid var(--line);border-radius:6px}
+.ad .mv button{min-height:44px;padding:2px 16px}
+.ad .od li{padding:14px}
+.ad .nav{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+@media (max-width:520px){.row .lbl{flex-basis:100%}}
+</style>
+</head>
+<body>
+<main id="root"></main>
+<script>
+const $=(s)=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const rich=(t,c)=>{const p=el('p',c);t.split('**').forEach((s,i)=>p.append(i%2?el('b',null,s):s));return p};
+let uid=0,nm='',got={};
+
+/* ---------- віджети ---------- */
+function mc(qs){const node=el('div'),bs=[];uid++;
+qs.forEach((q,i)=>{const b=el('div','st');b.append(el('p',null,q.q));
+q.o.forEach((o,j)=>{const lb=el('label','opt'),r=el('input');r.type='radio';r.name='m'+uid+'_'+i;r.value=j;lb.append(r,' '+o);b.append(lb)});
+b.append(el('div','why'));node.append(b);bs.push(b)});
+return{node,max:qs.length,check(){let n=0;bs.forEach((b,i)=>{const c=b.querySelector('input:checked'),ok=c&&+c.value===qs[i].a;b.className='st '+(ok?'ok':'bad');b.querySelector('.why').textContent=qs[i].w||'';if(ok)n++});return n}}}
+
+function tf(ss){const node=el('div'),bs=[];uid++;
+ss.forEach((s,i)=>{const b=el('div','st');b.append(el('p',null,s.t));
+[['1','Вірно'],['0','Хибно']].forEach(([v,l])=>{const lb=el('label'),r=el('input');r.type='radio';r.name='t'+uid+'_'+i;r.value=v;lb.append(r,' '+l);b.append(lb)});
+b.append(el('div','why'));node.append(b);bs.push(b)});
+return{node,max:ss.length,check(){let n=0;bs.forEach((b,i)=>{const c=b.querySelector('input:checked'),ok=c&&c.value===String(ss[i].a);b.className='st '+(ok?'ok':'bad');b.querySelector('.why').textContent=ss[i].w;if(ok)n++});return n}}}
+
+function match(rows,ord){const node=el('div');
+rows.forEach(p=>{const r=el('div','row');r.append(el('span','lbl',p.n));const s=el('select');s.setAttribute('aria-label',p.n);s.add(new Option('— обери пояснення —',''));ord.forEach(k=>s.add(new Option(rows[k].d,k)));r.append(s);node.append(r)});
+return{node,max:rows.length,check(){let n=0;[...node.children].forEach((r,i)=>{const ok=r.querySelector('select').value===String(i);r.className='row '+(ok?'ok':'bad');if(ok)n++});return n}}}
+
+function order(items,init){const node=el('ol','od');let ord=init.slice();
+function draw(chk){node.innerHTML='';ord.forEach((id,pos)=>{const li=el('li',chk?(id===pos?'ok':'bad'):'');li.append(el('span','tx',items[id]));const m=el('span','mv');
+const u=el('button','alt','↑');u.setAttribute('aria-label','Вище');u.disabled=pos===0;u.onclick=()=>{[ord[pos],ord[pos-1]]=[ord[pos-1],ord[pos]];draw(false)};
+const d=el('button','alt','↓');d.setAttribute('aria-label','Нижче');d.disabled=pos===ord.length-1;d.onclick=()=>{[ord[pos],ord[pos+1]]=[ord[pos+1],ord[pos]];draw(false)};
+m.append(u,d);li.append(m);node.append(li)})}
+draw(false);
+return{node,max:items.length,check(){draw(true);return ord.filter((id,i)=>id===i).length}}}
+
+function open(chips){const node=el('div'),ch=el('div','chips'),ta=el('textarea');ta.setAttribute('aria-label','Твоя відповідь');
+chips.forEach(c=>{const b=el('button','alt',c);b.onclick=()=>{ta.value+=(ta.value&&!/[\s]$/.test(ta.value)?' ':'')+c+' ';ta.focus()};ch.append(b)});
+node.append(ch,ta);return{node,max:0,open:true,val:()=>ta.value,check:()=>0}}
+
+/* ---------- звичайна версія ---------- */
+const STD=[
+{t:'Поняття',h:'Добери до кожного поняття правильне пояснення.',w:()=>match([
+{n:'Інфляція',d:'Знецінення грошей, зростання цін'},
+{n:'Дефіцит товарів',d:'Нестача товарів у продажу за фіксованих цін'},
+{n:'Закриті магазини',d:'Магазини для номенклатури з продуктами за помірними цінами'},
+{n:'Базарна торгівля',d:'Продаж продукції з присадибних ділянок, що виручав у побуті'}],[2,0,3,1])},
+{t:'Причини і наслідки',h:'Розташуй ланцюжок від причини до наслідку. Користуйся стрілками.',w:()=>order([
+'За 1971–1985 рр. грошова маса зросла втричі, а виробництво товарів — удвічі',
+'Купівельна спроможність рубля знизилася',
+'За фіксованих цін виник дефіцит товарів',
+'Люди почали займати довгі черги за дефіцитом'],[2,0,3,1])},
+{t:'Свідчення очевидців',h:'Прочитай стислий переказ джерел і відповідай. Повні тексти — у підручнику, с. 147.',
+src:['**Мешканка Березані** згадує, що за дефіцитом люди виходили «полювати» зранку, як на службу. У чергах лунало: «Хто останній, я за вами», «Що дають?», «Вас тут не стояло!». Товар видавали «по одному в руки».',
+'**Інший очевидець** щоранку перед школою стояв годину в молочному магазині. Магазин відкривався о 7:00, але чергу займали заздалегідь.',
+'**Історик Михайло Брайчевський** пише про контраст між запевненнями про зростання добробуту і реальністю: ціни росли, а продукти зникали з полиць.'],
+w:()=>mc([
+{q:'Чому біля молочного магазину чергу займали заздалегідь?',o:['Магазин відкривався опівночі','Знали, що молока всім не вистачить','Так вимагала влада'],a:1,w:'Саме так: молока не вистачало всім.'},
+{q:'Що означало «по одному в руки»?',o:['Одна людина могла купити лише одну одиницю товару','Товар видавали лише номенклатурі','Товар роздавали безкоштовно'],a:0,w:'Це обмеження через нестачу товару.'},
+{q:'Що різко контрастувало з реальністю, за Брайчевським?',o:['Гасла про постійне зростання добробуту','Темпи розвитку космічних програм','Зарплати вчителів'],a:0,w:'Офіційна пропаганда суперечила щоденному досвіду людей.'}])},
+{t:'Хто і як виживав',h:'Познач кожне твердження як вірне або хибне.',w:()=>tf([
+{t:'Номенклатура мала закриті магазини з помірними цінами.',a:1,w:'Так, керівна верства була в найсприятливішому становищі.'},
+{t:'В Україні дефіцит продовольства відчувався гостріше, ніж в інших республіках.',a:0,w:'Навпаки: в Україні він був менш гострим.'},
+{t:'Ситуацію в Україні рятувала базарна торгівля продукцією з присадибних ділянок.',a:1,w:'Так, це пом’якшувало нестачу продуктів.'},
+{t:'Влада не імпортувала продовольство.',a:0,w:'Держава мусила суттєво збільшити імпорт продовольчих товарів.'}])},
+{t:'Суспільна свідомість',h:'Відповідай у 3–4 реченнях. Це завдання перевіряє вчитель. Можеш почати з підказки.',
+p:'Який світогляд і які звички формувалися в людей, які роками стояли в чергах і бачили розрив між гаслами та реальністю? Чи відчуваємо ми наслідки цього сьогодні?',
+w:()=>open(['У людей формувалося…','Це впливало на ставлення до влади, бо…','Сьогодні це можна помітити, наприклад,…'])}];
+
+/* ---------- адаптована версія ---------- */
+const AD=[
+{t:'Що таке дефіцит?',p:'**Дефіцит** — це коли товарів **не вистачає**. Люди не можуть купити те, що їм потрібно.',
+w:()=>mc([{q:'Що таке дефіцит?',o:['Товарів не вистачає, їх важко купити','Товарів дуже багато в магазинах','Товари безкоштовні'],a:0,w:'Правильно: дефіцит — це нестача товарів.'}])},
+{t:'Що за чим?',p:'Розстав події по порядку. Натискай стрілки ↑ ↓.',
+w:()=>order(['Грошей було більше, ніж товарів','Товарів не вистачало — виник дефіцит','Люди стояли в довгих чергах'],[1,2,0])},
+{t:'Слова з черги',p:'У чергах люди питали: «Що дають?» і «Хто останній?». Продавець міг дати товар лише **«по одному в руки»**. У молочному магазині чергу займали ще до відкриття.',
+w:()=>mc([
+{q:'Чому чергу займали заздалегідь?',o:['Хотіли поспілкуватися','Боялися, що товару не вистачить на всіх','Це було свято'],a:1,w:'Так: товару не вистачало всім.'},
+{q:'Що означало «по одному в руки»?',o:['Одна людина купувала лише одну штуку товару','Товар був дуже важкий','Товар давали лише дітям'],a:0,w:'Так: це обмеження через нестачу.'}])},
+{t:'Хто мав більше?',p:'Не всі жили однаково. Одні мали **привілеї**, інші стояли в чергах.',
+w:()=>tf([
+{t:'У закритих магазинах купувала продукти номенклатура (керівна верства).',a:1,w:'Так, ці магазини були для керівної верстви.'},
+{t:'Усі люди мали однакові можливості купити дефіцит.',a:0,w:'Ні: номенклатура була в найкращому становищі.'},
+{t:'На базарах селяни й містяни продавали вирощене на своїх ділянках.',a:1,w:'Так, це допомагало в Україні проти гострої нестачі продуктів.'}])},
+{t:'Твоя думка',p:'Як, на твою думку, життя в чергах змінювало людей? Напиши **одне-два речення**. Можна натискати на слова-підказки.',
+w:()=>open(['втома','роздратування','недовіра до влади','звичка запасатися'])}];
+
+/* ---------- каркас ---------- */
+const root=$('#root'),adapted=()=>location.hash==='#adapted';
+function head(t,s){const h=el('header');h.append(el('h1',null,t),el('p',null,s));return h}
+function foot(){const f=el('footer');f.append('Версія: ');
+[['standard','Звичайна'],['adapted','Адаптована']].forEach(([k,l])=>{const b=el('button','alt',l);b.disabled=(k==='adapted')===adapted();b.onclick=()=>{location.hash='#'+k};f.append(b)});return f}
+function report(ws){const tot=Object.values(got).reduce((a,b)=>a+b,0),mx=ws.reduce((a,w)=>a+w.max,0);
+return 'Учень/учениця: '+(nm||'—')+'\nВерсія: '+(adapted()?'адаптована':'звичайна')+'\nАвтоматично перевірено: '+tot+' з '+mx+'\n'+
+ws.map((w,i)=>w.open?'Відкрита відповідь:\n'+(w.val()||'—'):'Завдання '+(i+1)+': '+(got[i]!=null?got[i]+' з '+w.max:'не перевірено')).join('\n')}
+function copier(ws,box){const b=el('button',null,'Скопіювати результат для вчителя'),o=el('textarea');o.id='out';o.readOnly=true;
+b.onclick=async()=>{const t=report(ws);try{await navigator.clipboard.writeText(t);b.textContent='Скопійовано'}catch(e){o.style.display='block';o.value=t;o.select()}};box.append(b,o)}
+function nameField(c){const l=el('label','nm','Прізвище та ім’я'),i=el('input');i.type='text';i.autocomplete='name';i.value=nm;i.oninput=()=>{nm=i.value};l.append(i);c.append(l)}
+
+function render(){root.innerHTML='';got={};uid=0;document.body.className=adapted()?'ad':'';
+const ad=adapted(),defs=ad?AD:STD,ws=defs.map(d=>d.w());
+if(!ad){
+root.append(head('Дефіцит і черги доби «застою»','Практична робота, 11 клас · 15–20 хв · §16, с. 144–147'));nameField(root);
+const tot=el('strong');tot.textContent='0';
+defs.forEach((d,i)=>{const w=ws[i],s=el('section'),h=el('h2');h.append(el('i',null,i+1),d.t);s.append(h,el('p','hint',d.h));
+if(d.src)d.src.forEach(x=>s.append(rich(x,'case')));if(d.p)s.append(el('p',null,d.p));s.append(w.node);
+if(w.max){const res=el('div','res'),b=el('button',null,'Перевірити');b.onclick=()=>{got[i]=w.check();res.textContent='Правильно: '+got[i]+' з '+w.max;tot.textContent=Object.values(got).reduce((a,c)=>a+c,0)};s.append(b,res)}
+root.append(s)});
+const s=el('section'),t=el('div','total'),l=el('div');l.append('Автоматично перевірено',el('br'),tot,' з '+ws.reduce((a,w)=>a+w.max,0));
+const r=el('div');copier(ws,r);const again=el('button','alt','Почати заново');again.onclick=render;r.insertBefore(again,r.firstChild);
+t.append(l,r);s.append(t);root.append(s);
+}else{
+const n=defs.length;let st=0;root.append(head('Дефіцит і черги','Практична робота · адаптована версія · приблизно 15 хвилин'));
+const box=el('div');root.append(box);
+function show(){box.innerHTML='';const bar=el('div','bar'),sp=el('span');sp.style.width=(st/(n+1)*100)+'%';bar.append(sp);box.append(bar);const c=el('section');
+if(st===0){c.append(el('h2',null,'Привіт!'));nameField(c);c.append(rich('Тут **5 коротких кроків**. Поспішати не треба. Читай по одному реченню.'));const b=el('button',null,'Почати');b.onclick=()=>{st=1;show()};c.append(b)}
+else if(st<=n){const d=defs[st-1],w=ws[st-1];box.append(el('div','step','Крок '+st+' з '+n));c.append(el('h2',null,d.t),rich(d.p),w.node);
+const res=el('div','res'),nav=el('div','nav'),b=el('button',null,w.max?'Перевірити':'Зберегти'),nx=el('button','alt','Далі →');nx.hidden=true;
+b.onclick=()=>{got[st-1]=w.check();res.textContent=w.max?'Молодець! Правильно: '+got[st-1]+' з '+w.max:'Відповідь збережено.';nx.hidden=false;nx.focus()};
+nx.onclick=()=>{st++;show();scrollTo(0,0)};nav.append(b,nx);c.append(res,nav)}
+else{const tot=Object.values(got).reduce((a,b)=>a+b,0);c.append(el('h2',null,'Готово!'),rich('Ти впорався. Результат: **'+tot+' з '+ws.reduce((a,w)=>a+w.max,0)+'**.'));const r=el('div','nav');copier(ws,r);const b=el('button','alt','Спочатку');b.onclick=()=>{got={};render()};r.append(b);c.append(r)}
+box.append(c)}
+show()}
+root.append(foot())}
+window.onhashchange=render;render();
+</script>
+</body>
+</html>
