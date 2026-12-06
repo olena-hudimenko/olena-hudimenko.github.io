@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Розв’язання задач: кількість речовини</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--tx:#1d2733;--mu:#5b6877;--ac:#2a7de1;--ok:#1e9d57;--bad:#d64545;--bd:#d9e0e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121821;--card:#1b2430;--tx:#e8edf3;--mu:#98a4b3;--ac:#5aa2ff;--ok:#43c47f;--bad:#ff7070;--bd:#2d3948}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.2rem;margin:.2em 0 .6em}
+.sub{color:var(--mu);margin:0 0 12px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 12px;border-radius:20px;cursor:pointer;font:inherit;font-size:.9rem}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0}
+section{display:none}section.on{display:block}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer;margin:4px 6px 4px 0}
+button.b.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+input,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 8px}
+input.n{width:84px}textarea{width:100%;min-height:80px}
+input.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+input.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{border-bottom:1px solid var(--bd);padding:6px;text-align:left}
+.msg{min-height:1.4em;font-weight:600;margin:4px 0}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.tf{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd);padding:8px 0;flex-wrap:wrap}
+.tf div.r{display:flex;gap:6px}.tf button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;padding:5px 14px;cursor:pointer;font:inherit}
+.tf .fb{width:100%;font-size:.9rem;color:var(--mu)}
+.chart{display:flex;align-items:flex-end;gap:14px;height:170px;border-left:2px solid var(--mu);border-bottom:2px solid var(--mu);padding:0 10px;margin:10px 0}
+.chart div{flex:1;background:var(--ac);border-radius:6px 6px 0 0;position:relative;text-align:center;color:#fff;font-size:.8rem}
+.chart span{position:absolute;bottom:-22px;left:0;right:0;color:var(--tx)}
+.chart{margin-bottom:34px}
+.hint{background:color-mix(in srgb,var(--ac) 12%,var(--card));border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.92rem;display:none}
+.pos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pos .c{border-radius:14px;padding:12px;border:2px solid var(--ac)}
+.pos b{display:inline-block;background:var(--ac);color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;margin-right:6px}
+.big{font-size:1.1rem}
+</style></head><body><div class="w">
+<h1>🧪 Розв’язання задач: кількість речовини</h1>
+<p class="sub">Хімія, 8 клас · Урок 2 · Гра «Хімічна карусель»: проходь станції по черзі</p>
+<nav id="nav"></nav>
+
+<section id="s0"><div class="card"><h2>1. Розминка «Вірю — не вірю»</h2>
+<p class="sub">Налаштуйся на роботу: познач, чи правдиве твердження.</p><div id="tf"></div><p class="msg" id="tfm"></p></div></section>
+
+<section id="s1"><div class="card"><h2>2. Станція «Про гази»</h2>
+<p>За тиску 101,3 кПа і температури 110 °С усі речовини — гази: пропан C₃H₈, сірковуглець CS₂, гідроген флуорид HF, бензен C₆H₆.</p>
+<p class="sub">Використай Ar з періодичної системи: H = 1, C = 12, F = 19, S = 32. Відповіді округлюй до цілих (кількість речовини — до 0,001).</p>
+<div class="sc"><table id="gt"><tr><th>Газ</th><th>1. M, г/моль</th><th>2. D(H₂)</th><th>3. n у 10 г, моль</th></tr></table></div>
+<button class="b" onclick="chk('gt')">Перевірити</button>
+<button class="b s" onclick="charts()">Побудувати графіки</button>
+<p class="msg" id="gtm"></p>
+<div id="ch" style="display:none">
+<b>Молярна маса (за зростанням)</b><div class="chart" id="c1"></div>
+<b>Відносна густина за воднем (за зростанням)</b><div class="chart" id="c2"></div>
+</div>
+<p><b>Порівняй графіки 1 і 2 та зроби висновок:</b></p><textarea placeholder="Що ти помітив/помітила?"></textarea>
+<button class="b s" onclick="show('h1')">Підказка до висновку</button>
+<div class="hint" id="h1">Порядок газів на обох графіках однаковий: D = M(газу) / 2, тому відносна густина прямо пропорційна молярній масі.</div>
+</div>
+<div class="card"><h3>4. Закон об’ємних відношень</h3>
+<p>Запиши рівняння: <input id="eq" placeholder="H₂ + F₂ = ..." style="width:220px">
+<button class="b s" onclick="eqc()">Перевірити рівняння</button></p>
+<p>Для 5 л фтору потрібно водню: <input class="n" data-a="5" data-t="0"> л; утвориться HF: <input class="n" data-a="10" data-t="0"> л</p>
+<button class="b" onclick="chk2(this)">Перевірити</button><p class="msg"></p>
+<div class="hint" id="h2">H₂ + F₂ = 2HF. Коефіцієнти показують відношення об’ємів газів 1 : 1 : 2, тож V(H₂) = 5 л, V(HF) = 10 л.</div>
+<button class="b s" onclick="show('h2')">Показати розв’язання</button></div></section>
+
+<section id="s2"><div class="card"><h2>3. Тренажер задач</h2>
+<p class="sub">Формули: n = m/M · n = V/Vm (Vm = 22,4 л/моль) · N = n·N<sub>A</sub> (N<sub>A</sub> = 6,02·10²³). Умови нормальні.</p>
+<p class="big" id="q"></p>
+<p><input class="n" id="ans" type="text" inputmode="decimal" placeholder="відповідь"> <span id="un"></span></p>
+<button class="b" onclick="tc()">Перевірити</button><button class="b s" onclick="th()">Підказка</button><button class="b s" onclick="tn()">Нова задача</button>
+<div class="hint" id="th"></div><p class="msg" id="tm"></p>
+<p>Правильно: <b id="sc">0</b> з <b id="tt">0</b></p>
+<p class="sub">Для запису в степені 10 пиши, напр.: 3.01e23</p></div></section>
+
+<section id="s3"><div class="card"><h2>4. Станція «Звукорежисер»</h2>
+<p>У нас є відеоролик без озвучування. Переглянь його разом із класом, придумай назву та напиши текст для озвучування — можливо, саме твоя версія стане офіційною!</p>
+<p><b>Назва відео:</b></p><input style="width:100%" placeholder="Придумай назву">
+<p><b>Текст для озвучування:</b></p><textarea style="min-height:160px" placeholder="Використовуй терміни: кількість речовини, молярна маса, молярний об’єм, відносна густина…"></textarea>
+<p class="sub">Порада: 1 речення — що ми бачимо, 2 — яке хімічне поняття ілюструє відео, 3 — висновок.</p></div></section>
+
+<section id="s4"><div class="card"><h2>5. Станція «Створи постер»: Що таке моль у хімії?</h2>
+<p class="sub">Заповни кожне коло текстом (можна з гумором!).</p>
+<div class="pos" id="pos"></div>
+<button class="b s" onclick="show('h5')">Підглянути ідеї</button>
+<div class="hint" id="h5">1 — моль: одиниця кількості речовини · 2 — N<sub>A</sub> = 6,02·10²³ моль⁻¹ · 3 — 1 моль різних речовин має різну масу, що чисельно дорівнює Mr (Zn — 65 г, H₂O — 18 г, Cu — 64 г) · 4 — 1 моль різних газів містить однакову кількість молекул, але має різну масу (закон Авогадро) · 5 — Vm = 22,4 л/моль за н. у.</div></div>
+<div class="card"><h3>Придумай задачу за постером</h3><textarea placeholder="Запропонуй задачу однокласникам. Домашнє завдання: розв’яжи задачу, яку придумав сусід / сусідка."></textarea>
+<p class="sub">🏠 Домашнє завдання: повтори складне, розв’яжи задачу однокласників, створи постер «Відносна густина газів».</p></div></section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const tabs=["Розминка","Про гази","Тренажер","Звукорежисер","Постер"];
+tabs.forEach((t,i)=>{const b=document.createElement("button");b.textContent=(i+1)+". "+t;b.onclick=()=>go(i);$("nav").appendChild(b)});
+function go(i){document.querySelectorAll("section").forEach((s,j)=>s.classList.toggle("on",i==j));[...$("nav").children].forEach((b,j)=>b.classList.toggle("on",i==j))}
+go(0);
+function show(id){const e=$(id);e.style.display=e.style.display=="block"?"none":"block"}
+// warm-up
+const T=[["Температура за нормальних умов становить 25 °С",0,"Ні: 0 °С (273 K)."],["Молярний об’єм газів за будь-яких умов дорівнює 22 л/моль",0,"Ні: 22,4 л/моль і лише за н. у."],["Будь-який газ кількістю речовини 0,5 моль займає об’єм 11,2 л (н. у.)",1,"Так: 0,5 · 22,4 = 11,2 л."],["Азот кількістю речовини 2 моль займає об’єм 22,4 л (н. у.)",0,"Ні: 2 · 22,4 = 44,8 л."],["Кисень кількістю 2 моль легший, ніж кальцій кількістю 1 моль",0,"Ні: 64 г проти 40 г."],["Відносну густину за повітрям знаходять діленням молярної маси газу на 32",0,"Ні: на 29 г/моль."]];
+let tfs=0;
+T.forEach((t,i)=>{const d=document.createElement("div");d.className="tf";d.innerHTML=`<span>${i+1}. ${t[0]}</span><div class="r"><button>Так</button><button>Ні</button></div><div class="fb"></div>`;
+const bs=d.querySelectorAll("button");bs.forEach((b,k)=>b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;const ok=(k==0?1:0)==t[1];if(ok)tfs++;d.querySelector(".fb").innerHTML=(ok?"✅ Правильно. ":"❌ Ні. ")+t[2];d.querySelector(".fb").className="fb "+(ok?"ok":"bad");if(document.querySelectorAll(".tf[data-d]").length==T.length)$("tfm").textContent="Результат: "+tfs+" з "+T.length}); $("tf").appendChild(d)});
+// gases
+const G=[["C₃H₈",44,22,10/44],["CS₂",76,38,10/76],["HF",20,10,0.5],["C₆H₆",78,39,10/78]];
+G.forEach(g=>{const r=$("gt").insertRow();r.innerHTML=`<td>${g[0]}</td><td><input class="n" data-a="${g[1]}" data-t="0"></td><td><input class="n" data-a="${g[2]}" data-t="0"></td><td><input class="n" data-a="${g[3].toFixed(3)}" data-t="0.002"></td>`});
+function val(s){return parseFloat(String(s).replace(",",".").replace(/\s/g,""))}
+function ok(i){const a=val(i.dataset.a),v=val(i.value),t=+i.dataset.t||Math.abs(a)*0.02+1e-9;return !isNaN(v)&&Math.abs(v-a)<=Math.max(t,Math.abs(a)*0.015)}
+function chk(id){let n=0,all=0;document.querySelectorAll("#"+id+" input").forEach(i=>{all++;const o=ok(i);i.className="n "+(o?"ok":"bad");if(o)n++});$(id+"m").textContent=n==all?"🎉 Усе правильно!":"Правильно: "+n+" з "+all+". Перевір червоні поля (n = m/M, D = M/2).";$(id+"m").className="msg "+(n==all?"ok":"bad")}
+function chk2(b){const p=b.parentElement;let n=0;p.querySelectorAll("input.n").forEach(i=>{const o=ok(i);i.className="n "+(o?"ok":"bad");n+=o});const m=p.querySelector(".msg");m.textContent=n==2?"✅ Правильно!":"Ще раз: об’єми відносяться як коефіцієнти.";m.className="msg "+(n==2?"ok":"bad")}
+function eqc(){const v=$("eq").value.replace(/[\s₀-₉]/g,"").replace(/[₂]/g,"2").replace(/\d(?=[A-Z])/g,m=>m).toLowerCase();const good=/^h2\+f2(=|->|→)2hf$/.test($("eq").value.replace(/\s/g,"").replace(/₂/g,"2").toLowerCase());$("eq").className=good?"ok":"bad";if(!good)alert=null}
+function bars(id,k){const a=G.map(g=>[g[0],g[k]]).sort((x,y)=>x[1]-y[1]),m=a[a.length-1][1];$(id).innerHTML=a.map(x=>`<div style="height:${x[1]/m*100}%">${x[1]}<span>${x[0]}</span></div>`).join("")}
+function charts(){$("ch").style.display="block";bars("c1",1);bars("c2",2)}
+// trainer
+const S=[["H₂",2],["O₂",32],["N₂",28],["CO₂",44],["CH₄",16],["NH₃",17],["H₂O",18],["NaCl",58.5],["Zn",65],["Cu",64],["Ca",40],["Cl₂",71]];
+const GS=S.slice(0,6).concat([S[11]]);
+let cur,sc=0,tt=0,done=false;
+function tn(){done=false;$("ans").value="";$("ans").className="n";$("tm").textContent="";$("th").style.display="none";
+const t=Math.floor(Math.random()*4),r=a=>a[Math.floor(Math.random()*a.length)];
+if(t==0){const s=r(S),n=r([0.5,2,3,0.25,5]);cur={a:n*s[1],u:"г",q:`Яка маса ${n} моль ${s[0]}?`,h:`m = n·M = ${n} · ${s[1]} = ${n*s[1]} г`}}
+else if(t==1){const s=r(GS),n=r([0.5,2,3,0.25,5]);cur={a:+(n*22.4).toFixed(2),u:"л",q:`Який об’єм (н. у.) займає ${n} моль газу ${s[0]}?`,h:`V = n·Vm = ${n} · 22,4 = ${(n*22.4).toFixed(2)} л`}}
+else if(t==2){const s=r(S),m=r([2,4,8,16,32,64]);cur={a:+(m/s[1]).toFixed(3),u:"моль",q:`Яка кількість речовини міститься в ${m} г ${s[0]}?`,h:`n = m/M = ${m} / ${s[1]} = ${(m/s[1]).toFixed(3)} моль`}}
+else{const n=r([0.5,2,3,10]);cur={a:n*6.02e23,u:"молекул/атомів",q:`Скільки структурних частинок міститься в ${n} моль речовини? (запиши, напр., 3.01e23)`,h:`N = n·N_A = ${n} · 6,02·10²³`}}
+$("q").textContent=cur.q;$("un").textContent=cur.u;$("th").textContent=cur.h}
+function tc(){if(done)return;const v=val($("ans").value);if(isNaN(v))return;tt++;const g=Math.abs(v-cur.a)<=Math.abs(cur.a)*0.02;if(g){sc++;done=true}$("ans").className="n "+(g?"ok":"bad");$("tm").textContent=g?"✅ Правильно!":"❌ Не зовсім. Натисни «Підказка».";$("tm").className="msg "+(g?"ok":"bad");$("sc").textContent=sc;$("tt").textContent=tt}
+function th(){show("th")}
+tn();
+// poster
+["Що таке моль?","Число Авогадро","Приклади: маса 1 моль речовин","Закон Авогадро / кульки різних газів","Молярний об’єм Vm ="].forEach((t,i)=>{const d=document.createElement("div");d.className="c";d.innerHTML=`<b>${i+1}</b>${t}<textarea style="margin-top:8px;min-height:90px"></textarea>`;$("pos").appendChild(d)});
+</script></body></html>
