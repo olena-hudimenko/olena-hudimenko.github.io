@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практична робота — Школа для кожного</title>
+<style>
+:root{
+  --blue:#2457a6; --blue-light:#eaf1ff; --yellow:#ffd45a;
+  --green:#237a50; --green-light:#e9f7ef; --ink:#1e293b;
+  --muted:#64748b; --line:#dbe3ef; --paper:#fff; --bg:#f3f6fb;
+  --orange:#a85a12; --orange-light:#fff4e5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#173f83,#3676c9);color:white;padding:42px 20px 34px}
+.hero{max-width:1080px;margin:auto}
+.eyebrow{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:750;opacity:.9}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:12px 0}
+header p{max-width:780px;font-size:1.12rem;margin:14px 0 0;color:#eef4ff}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.pill{background:#ffffff20;border:1px solid #ffffff55;border-radius:999px;padding:6px 12px;font-size:.9rem}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);overflow:auto}
+.navinner{max-width:1080px;margin:auto;display:flex;gap:6px;padding:9px 16px;white-space:nowrap}
+nav a{color:var(--blue);text-decoration:none;font-size:.9rem;font-weight:700;padding:8px 10px;border-radius:8px}
+nav a:hover,nav a:focus{background:var(--blue-light);outline:2px solid transparent}
+main{max-width:1080px;margin:28px auto;padding:0 18px 60px}
+section,.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);margin:18px 0;box-shadow:0 5px 18px #19345a0a}
+h2{font-size:1.55rem;margin:0 0 12px;color:#183f7b}
+h3{font-size:1.12rem;margin:18px 0 8px}
+.lead{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.card .emoji{font-size:2rem}
+.card strong{display:block;margin:5px 0}
+.callout{padding:15px 17px;border-radius:12px;background:var(--blue-light);border-left:4px solid var(--blue);margin:14px 0}
+.callout.green{background:var(--green-light);border-color:var(--green)}
+.callout.orange{background:var(--orange-light);border-color:var(--orange)}
+button,.button{font:inherit;border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+button.secondary{background:#eaf0f8;color:#24456f}
+button.green{background:var(--green)}
+label{display:block;margin:8px 0}
+input[type=radio],input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:8px;accent-color:var(--blue)}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:12px 16px}
+legend{font-weight:750;padding:0 5px}
+select,textarea{font:inherit;width:100%;padding:11px;border:1px solid #b9c7da;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+.result{background:#f5f8fc;border:1px dashed #9db2cf;border-radius:12px;padding:14px;margin-top:14px}
+.small{font-size:.92rem;color:var(--muted)}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--blue-light);color:var(--blue);font-weight:800;display:grid;place-items:center}
+.timer{font-size:1.5rem;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
+.progress{height:10px;background:#e8edf5;border-radius:99px;overflow:hidden}
+.progress>div{height:100%;width:0;background:var(--green);transition:width .2s}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
+[hidden]{display:none!important}
+@media print{
+ nav,.no-print,button{display:none!important}
+ body{background:#fff;font-size:12pt}
+ header{background:#fff;color:#000;padding:15px 0}
+ header p{color:#222}
+ main{max-width:none;margin:0;padding:0}
+ section,.panel{box-shadow:none;break-inside:avoid;border:1px solid #bbb}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="hero">
+  <div class="eyebrow">Інтерактивна практична робота · 5 клас</div>
+  <h1>Школа для кожного</h1>
+  <p>Досліджуємо публічний простір школи та придумуємо, як зробити його зручнішим, безпечнішим і доступнішим для різних людей.</p>
+  <div class="meta">
+   <span class="pill">⏱ 20–25 хвилин</span>
+   <span class="pill">💻 Онлайн · Google Meet</span>
+   <span class="pill">👤 Індивідуальна та фронтальна робота</span>
+  </div>
+ </div>
+</header>
+<nav aria-label="Навігація сторінкою"><div class="navinner">
+ <a href="#start">Початок</a><a href="#research">Дослідження</a><a href="#inclusive">Чи всім зручно?</a><a href="#idea">Моя ідея</a><a href="#share">Презентація</a><a href="#support">Підтримка ООП</a>
+</div></nav>
+<main>
+<section id="start">
+ <h2>🎯 Місія дослідника</h2>
+ <p>Уяви, що сьогодні ти — дослідник і дизайнер шкільного простору. Твоє завдання — помітити, що у школі вже зручно, що можна покращити, і запропонувати одну корисну зміну.</p>
+ <div class="callout green"><strong>Запам’ятай:</strong> інклюзивна школа — це школа, у якій різні люди можуть навчатися, спілкуватися, пересуватися та почуватися комфортно.</div>
+ <h3>План роботи</h3>
+ <div class="grid">
+  <div class="card"><div class="emoji">🔎</div><strong>1. Обери простір</strong><span class="small">5 хвилин</span></div>
+  <div class="card"><div class="emoji">🙂</div><strong>2. Перевір зручність</strong><span class="small">5 хвилин</span></div>
+  <div class="card"><div class="emoji">💡</div><strong>3. Придумай зміну</strong><span class="small">7 хвилин</span></div>
+  <div class="card"><div class="emoji">🎤</div><strong>4. Поділися ідеєю</strong><span class="small">4 хвилини</span></div>
+ </div>
+ <p class="small">Учитель може зачитувати інструкції вголос. Відповідати можна голосом, у чаті, вибором варіанта або показом картинки.</p>
+</section>
+
+<section id="research">
+ <h2>🔎 Крок 1. Обери простір і досліди його</h2>
+ <p class="lead">Обери одне місце у школі, яке хочеш дослідити.</p>
+ <form id="researchForm">
+  <fieldset><legend>1. Який простір ти обираєш?</legend>
+   <label><input type="radio" name="place" value="Коридор" checked> 🚪 Коридор</label>
+   <label><input type="radio" name="place" value="Бібліотека"> 📚 Бібліотека</label>
+   <label><input type="radio" name="place" value="Їдальня"> 🍽️ Їдальня</label>
+   <label><input type="radio" name="place" value="Шкільне подвір’я"> 🌳 Шкільне подвір’я</label>
+   <label><input type="radio" name="place" value="Спортивна зала"> 🏀 Спортивна зала</label>
+   <label><input type="radio" name="place" value="Вхід до школи"> 🏫 Вхід до школи</label>
+  </fieldset>
+  <fieldset><legend>2. Що хорошого є у цьому місці?</legend>
+   <label><input type="radio" name="good" value="Чисто та світло" checked> Чисто та світло</label>
+   <label><input type="radio" name="good" value="Є зручні меблі"> Є зручні меблі</label>
+   <label><input type="radio" name="good" value="Достатньо місця"> Достатньо місця</label>
+   <label><input type="radio" name="good" value="Є зрозумілі вказівники"> Є зрозумілі вказівники</label>
+   <label><input type="radio" name="good" value="Є місце для відпочинку"> Є місце для відпочинку</label>
+  </fieldset>
+  <fieldset><legend>3. Що можна покращити?</legend>
+   <label><input type="radio" name="problem" value="Важко пересуватися, коли багато людей" checked> Важко пересуватися, коли багато людей</label>
+   <label><input type="radio" name="problem" value="Немає зручного місця для відпочинку"> Немає зручного місця для відпочинку</label>
+   <label><input type="radio" name="problem" value="Немає зрозумілих вказівників"> Немає зрозумілих вказівників</label>
+   <label><input type="radio" name="problem" value="Незручно потрапити до приміщення"> Незручно потрапити до приміщення</label>
+   <label><input type="radio" name="problem" value="Недостатньо світла"> Недостатньо світла</label>
+   <label><input type="radio" name="problem" value="Не помітив/не помітила проблем"> Не помітив / не помітила проблем</label>
+  </fieldset>
+  <button type="button" onclick="updateResearch()">Показати мої спостереження</button>
+  <div class="result" id="researchResult" aria-live="polite">Тут з’явиться короткий підсумок твоїх спостережень.</div>
+ </form>
+</section>
+
+<section id="inclusive">
+ <h2>🙂 Крок 2. Чи всім тут зручно?</h2>
+ <p class="lead">Подумай про різні потреби людей. Обери відповідь або обговори її з учителем.</p>
+ <div class="grid">
+  <div class="card"><div class="emoji">♿</div><strong>Ситуація 1</strong>Людина користується кріслом колісним. Чи може вона без перешкод потрапити до приміщення?</div>
+  <div class="card"><div class="emoji">🔎</div><strong>Ситуація 2</strong>Учневі складно читати дрібний текст. Чи зможе він зрозуміти вказівник?</div>
+  <div class="card"><div class="emoji">🌿</div><strong>Ситуація 3</strong>Учень втомився від шуму. Чи є місце, де можна спокійно перепочити?</div>
+ </div>
+ <h3>Швидка перевірка</h3>
+ <p>Для кожного запитання обери смайлик. Можна також просто показати його або написати в чат Google Meet.</p>
+ <div class="grid">
+  <div class="card"><strong>Чи зручно пересуватися?</strong><select aria-label="Чи зручно пересуватися"><option>😊 Так, зручно</option><option>😐 Не зовсім</option><option>🙁 Ні, незручно</option><option>🤔 Не знаю</option></select></div>
+  <div class="card"><strong>Чи легко знайти потрібне місце?</strong><select aria-label="Чи легко знайти місце"><option>😊 Так, легко</option><option>😐 Не зовсім</option><option>🙁 Ні, важко</option><option>🤔 Не знаю</option></select></div>
+  <div class="card"><strong>Чи можна відпочити, якщо втомився?</strong><select aria-label="Чи можна відпочити"><option>😊 Так</option><option>😐 Не завжди</option><option>🙁 Ні</option><option>🤔 Не знаю</option></select></div>
+ </div>
+ <div class="callout orange"><strong>Пам’ятай:</strong> не потрібно вгадувати. Якщо не знаєш відповіді, можна сказати «не знаю» — це теж результат спостереження.</div>
+</section>
+
+<section id="idea">
+ <h2>💡 Крок 3. Придумай покращення</h2>
+ <p class="lead">Обери одну зміну, яка допоможе зробити простір зручнішим для більшої кількості людей.</p>
+ <form id="ideaForm">
+  <fieldset><legend>1. Що ти пропонуєш?</legend>
+   <label><input type="radio" name="idea" value="Додати зручні місця для відпочинку" checked> 🪑 Додати зручні місця для відпочинку</label>
+   <label><input type="radio" name="idea" value="Встановити зрозумілі вказівники з малюнками"> 🪧 Встановити зрозумілі вказівники з малюнками</label>
+   <label><input type="radio" name="idea" value="Облаштувати доступний вхід"> ♿ Облаштувати доступний вхід</label>
+   <label><input type="radio" name="idea" value="Створити тихий куточок"> 🌿 Створити тихий куточок</label>
+   <label><input type="radio" name="idea" value="Зробити приміщення світлішим"> 💡 Зробити приміщення світлішим</label>
+   <label><input type="radio" name="idea" value="Інша ідея"> ✏️ Інша ідея</label>
+   <textarea id="customIdea" placeholder="Якщо маєш власну ідею, напиши її тут (необов’язково)." hidden></textarea>
+  </fieldset>
+  <fieldset><legend>2. Для чого це потрібно?</legend>
+   <label><input type="radio" name="reason" value="Щоб усім було зручно" checked> Щоб усім було зручно</label>
+   <label><input type="radio" name="reason" value="Щоб було безпечно"> Щоб було безпечно</label>
+   <label><input type="radio" name="reason" value="Щоб легше знаходити потрібні місця"> Щоб легше знаходити потрібні місця</label>
+   <label><input type="radio" name="reason" value="Щоб можна було відпочити"> Щоб можна було відпочити</label>
+   <label><input type="radio" name="reason" value="Щоб усі могли брати участь у шкільному житті"> Щоб усі могли брати участь у шкільному житті</label>
+  </fieldset>
+  <fieldset><legend>3. Як ти представиш свою ідею?</legend>
+   <label><input type="radio" name="format" value="Усно" checked> 🎤 Розповім усно</label>
+   <label><input type="radio" name="format" value="Коротким текстом у чаті"> 💬 Напишу коротке повідомлення в чаті</label>
+   <label><input type="radio" name="format" value="Малюнком"> 🎨 Намалюю</label>
+   <label><input type="radio" name="format" value="Вибором готової картинки"> 🖼️ Покажу або оберу картинку</label>
+  </fieldset>
+  <button type="button" onclick="makeProposal()">Створити мою пропозицію</button>
+  <button type="button" class="secondary" onclick="copyProposal()">Скопіювати текст</button>
+  <div class="result" id="proposalResult" aria-live="polite">Тут з’явиться твоя пропозиція.</div>
+ </form>
+</section>
+
+<section id="share">
+ <h2>🎤 Крок 4. Поділися своєю ідеєю</h2>
+ <p>Учитель запрошує кількох учнів представити пропозиції. Інші можуть написати свою ідею в чаті або відреагувати на почуте.</p>
+ <div class="callout"><strong>Шаблон відповіді:</strong><br>«Я досліджував / досліджувала …<br>Я помітив / помітила …<br>Я пропоную …<br>Це допоможе …»</div>
+ <h3>Голосування класу</h3>
+ <p>Яка зміна зробила б нашу школу зручнішою для більшої кількості людей?</p>
+ <div class="grid" id="voteOptions">
+  <button class="secondary" onclick="vote(this)">🪑 Місця для відпочинку</button>
+  <button class="secondary" onclick="vote(this)">🪧 Зрозумілі вказівники</button>
+  <button class="secondary" onclick="vote(this)">♿ Доступний вхід</button>
+  <button class="secondary" onclick="vote(this)">🌿 Тиха зона</button>
+ </div>
+ <p id="voteMessage" class="small" aria-live="polite">Обери одну ідею. Голосування демонстраційне, без збереження результатів.</p>
+</section>
+
+<section id="support">
+ <h2>💛 Альтернативний маршрут для учнів, яким потрібна підтримка</h2>
+ <p class="lead">Мета та сама — помітити потребу й обрати корисне покращення. Спосіб виконання може бути іншим.</p>
+ <div class="steps">
+  <div class="step"><span class="num">1</span><div><strong>Подивись.</strong><br>Учитель показує 3–4 фотографії або піктограми шкільних просторів.</div></div>
+  <div class="step"><span class="num">2</span><div><strong>Обери.</strong><br>Учень показує на картинку, називає її або обирає варіант із двох.</div></div>
+  <div class="step"><span class="num">3</span><div><strong>Відповідай.</strong><br>Можна сказати «так / ні», показати смайлик або завершити фразу за допомогою вчителя.</div></div>
+  <div class="step"><span class="num">4</span><div><strong>Запропонуй.</strong><br>Обери готову ідею: лавка, вказівник, доступний вхід або тиха зона.</div></div>
+ </div>
+ <div class="callout green"><strong>Важливо для вчителя:</strong> зачитуйте варіанти вголос, давайте час на відповідь, використовуйте короткі речення й конкретні запитання. Не вимагайте обов’язкового письмового пояснення. Усна відповідь, жест або вибір зображення — повноцінний спосіб участі.</div>
+ <h3>Готові короткі аудіоінструкції</h3>
+ <details><summary><strong>🎧 Аудіо 1. Досліджуємо школу</strong></summary><p>«Привіт! Сьогодні ми будемо дослідниками. Подивись на картинки. Обери одне місце у школі: коридор, бібліотеку, їдальню або подвір’я. Подумай: що тобі там подобається?»</p><button class="secondary" onclick="speak('Привіт! Сьогодні ми будемо дослідниками. Подивись на картинки. Обери одне місце у школі: коридор, бібліотеку, їдальню або подвір’я. Подумай: що тобі там подобається?')">▶ Прослухати</button></details>
+ <details><summary><strong>🎧 Аудіо 2. Шукаємо проблему</strong></summary><p>«Уяви, що школою користуються різні люди. Чи всім зручно? Чи можна відпочити? Чи легко знайти кабінет? Обери картинку, яка показує, що потрібно покращити».</p><button class="secondary" onclick="speak('Уяви, що школою користуються різні люди. Чи всім зручно? Чи можна відпочити? Чи легко знайти кабінет? Обери картинку, яка показує, що потрібно покращити.')">▶ Прослухати</button></details>
+ <details><summary><strong>🎧 Аудіо 3. Придумуємо покращення</strong></summary><p>«А тепер стань винахідником! Подивись на картинки. Що ти хочеш додати у школу? Лавку, пандус, вказівники чи тихий куточок? Обери те, що допоможе людям».</p><button class="secondary" onclick="speak('А тепер стань винахідником! Подивись на картинки. Що ти хочеш додати у школу? Лавку, пандус, вказівники чи тихий куточок? Обери те, що допоможе людям.')">▶ Прослухати</button></details>
+ <p class="small">Аудіо працює через вбудоване озвучення браузера, якщо пристрій і браузер його підтримують. Учитель також може просто прочитати текст уголос.</p>
+</section>
+
+<section id="reflection">
+ <h2>🌟 Рефлексія</h2>
+ <p>Обери, як ти почуваєшся після роботи.</p>
+ <div class="grid">
+  <button class="secondary" onclick="reflect('😊 Було цікаво!')">😊 Було цікаво</button>
+  <button class="secondary" onclick="reflect('🙂 Було зрозуміло.')">🙂 Було зрозуміло</button>
+  <button class="secondary" onclick="reflect('🤔 Мені ще потрібна допомога.')">🤔 Потрібна допомога</button>
+ </div>
+ <p id="reflectionMessage" aria-live="polite" class="small"></p>
+ <h3>Мій маршрут дослідника</h3>
+ <div class="progress" aria-label="Прогрес виконання"><div id="progressBar"></div></div>
+ <p id="progressText" class="small">Виконано 0 із 3 кроків.</p>
+ <label><input type="checkbox" class="mission"> Я обрав / обрала шкільний простір.</label>
+ <label><input type="checkbox" class="mission"> Я знайшов / знайшла, що можна покращити.</label>
+ <label><input type="checkbox" class="mission"> Я запропонував / запропонувала свою ідею.</label>
+ <div class="callout green" id="missionComplete" hidden><strong>🏆 Місію виконано! Ти — архітектор дружньої школи!</strong></div>
+</section>
+
+<section>
+ <h2>🧑‍🏫 Пам’ятка вчителю</h2>
+ <ul>
+  <li>Орієнтовний розподіл часу: вступ — 2 хв; дослідження — 5 хв; перевірка інклюзивності — 5 хв; творче завдання — 7 хв; презентація — 4 хв; рефлексія — 2 хв.</li>
+  <li>У Google Meet можна відповідати голосом, у чаті або реакціями.</li>
+  <li>Використовуйте великий шрифт, одну інструкцію за раз і конкретні приклади.</li>
+  <li>Для дітей з труднощами читання зачитуйте варіанти та дозволяйте відповідати вибором, жестом або усно.</li>
+  <li>Оцінюйте досягнення навчальної мети, а не швидкість читання чи обсяг письма.</li>
+ </ul>
+ <button class="no-print" onclick="window.print()">🖨️ Роздрукувати сторінку</button>
+</section>
+</main>
+<footer>Практична робота для 5 класу · «Школа для кожного»</footer>
+<script>
+let proposalText = "";
+function getChoice(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:"";}
+function updateResearch(){
+ const place=getChoice('place'),good=getChoice('good'),problem=getChoice('problem');
+ document.getElementById('researchResult').innerHTML='<strong>Мої спостереження</strong><br>Місце: '+esc(place)+'<br>Що вже добре: '+esc(good)+'<br>Що можна покращити: '+esc(problem);
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.querySelectorAll('input[name="idea"]').forEach(el=>el.addEventListener('change',()=>{
+ document.getElementById('customIdea').hidden=getChoice('idea')!=='Інша ідея';
+}));
+function makeProposal(){
+ const idea=getChoice('idea')==='Інша ідея'?(document.getElementById('customIdea').value.trim()||'власне покращення'):getChoice('idea');
+ const reason=getChoice('reason'),format=getChoice('format');
+ const place=document.querySelector('input[name="place"]:checked')?.value||'обраний простір';
+ proposalText='Моя пропозиція щодо покращення школи\\nМісце: '+place+'\\nПропоную: '+idea+'\\nЦе потрібно: '+reason.toLowerCase()+'.\\nПредставлю ідею: '+format.toLowerCase()+'.';
+ document.getElementById('proposalResult').innerHTML='<strong>Моя пропозиція</strong><br>У місці «'+esc(place)+'» я пропоную: '+esc(idea)+'.<br>Це потрібно: '+esc(reason.toLowerCase())+'.<br>Я представлю ідею: '+esc(format.toLowerCase())+'.';
+}
+async function copyProposal(){
+ if(!proposalText)makeProposal();
+ try{await navigator.clipboard.writeText(proposalText);alert('Текст пропозиції скопійовано.');}
+ catch(e){alert('Не вдалося скопіювати автоматично. Виділіть текст пропозиції та скопіюйте його вручну.');}
+}
+function vote(btn){
+ document.querySelectorAll('#voteOptions button').forEach(b=>{b.style.background='#eaf0f8';b.style.color='#24456f';});
+ btn.style.background='#2457a6';btn.style.color='#fff';
+ document.getElementById('voteMessage').textContent='Твій вибір: '+btn.textContent.trim()+'. Дякую за голос!';
+}
+function reflect(msg){document.getElementById('reflectionMessage').textContent=msg;}
+function speak(text){
+ if(!('speechSynthesis' in window)){alert('Озвучення не підтримується цим браузером. Учитель може прочитати текст уголос.');return;}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);utterance.lang='uk-UA';utterance.rate=.88;
+ window.speechSynthesis.speak(utterance);
+}
+function updateMission(){
+ const boxes=[...document.querySelectorAll('.mission')],done=boxes.filter(x=>x.checked).length;
+ document.getElementById('progressBar').style.width=(done/3*100)+'%';
+ document.getElementById('progressText').textContent='Виконано '+done+' із 3 кроків.';
+ document.getElementById('missionComplete').hidden=done!==3;
+}
+document.querySelectorAll('.mission').forEach(x=>x.addEventListener('change',updateMission));
+</script>
+</body>
+</html>
