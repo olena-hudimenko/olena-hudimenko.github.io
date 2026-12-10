@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Подорож періодичною таблицею — хімічний квест, 7 клас</title>
+<meta name="claude:search" content="Інтерактивний гра-квест з хімії для 7 класу: сім етапів про хімічні символи, періодичну таблицю, будову атома, протони, нейтрони, електрони та хімічні формули. Учні збирають символи елементів і складають фразу. Схоже на навчальну гру-квест або шкільний тренажер.">
+<style>
+:root{--bg:#eef6fd;--card:#fff;--tx:#17324d;--mut:#5a7088;--ac:#2a5fb0;--ok:#2e9d5b;--bad:#d64545;--tile:#ffe27a;--bd:#c9dcef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b2a;--card:#182a40;--tx:#e6eef7;--mut:#9fb3c9;--ac:#6ea3f2;--ok:#4cc27f;--bad:#ef7070;--tile:#c9a63a;--bd:#2d4663;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:.2em 0;text-align:center}h2{font-size:1.2rem;margin:.2em 0 .6em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+.mut{color:var(--mut)}
+button{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
+button.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}button:disabled{opacity:.4;cursor:default}
+input,select{font:inherit;padding:6px 8px;border:2px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);max-width:100%}
+input.ok,select.ok{border-color:var(--ok)}input.bad,select.bad{border-color:var(--bad)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;min-height:54px;align-items:center}
+.t{width:48px;height:48px;border-radius:8px;background:var(--tile);color:#222;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem;border:2px solid rgba(0,0,0,.2)}
+.t.e{background:transparent;border:2px dashed var(--bd);color:var(--mut);font-weight:400}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{padding:6px 12px;background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.tabs button.on{background:var(--ac);color:#fff}.tabs button.dn{border-color:var(--ok)}
+.prog{height:8px;background:var(--bd);border-radius:5px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.g label{display:flex;gap:8px;align-items:center}.g input{width:100%}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);padding:5px;text-align:center}td input{width:62px;text-align:center}
+.ws{border-collapse:collapse;margin:8px auto}.ws td{width:30px;height:30px;padding:0;font-weight:600}
+.msg{min-height:1.5em;margin:10px 0;font-weight:600}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.cm{display:flex;flex-direction:column;gap:8px}.cm .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cm .r span{flex:1 1 220px}
+.elc{display:inline-block;border:2px solid var(--tx);border-radius:6px;padding:4px 14px;text-align:center;line-height:1.2}
+.pop{animation:p .5s}@keyframes p{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>⚗️ Подорож періодичною таблицею</h1>
+<p class="mut" style="text-align:center;margin-top:0">Хімічний квест · 7 клас · Урок 6</p>
+
+<div class="card" id="intro">
+<h2>Правила гри</h2>
+<ul>
+<li>Пройдіть 6 етапів квесту. За кожен правильно виконаний етап команда отримує <b>символ хімічного елемента</b>.</li>
+<li>Зібравши 6 символів, складіть із них фразу на сьомому етапі.</li>
+<li>Перемагає команда, яка виконає все <b>найшвидше й без помилок</b>. Підказки допомагають, але додають штрафні секунди.</li>
+<li>Скористайтеся періодичною таблицею нижче — вона завжди під рукою.</li>
+</ul>
+<p><label>Назва команди: <input id="team" placeholder="Наприклад, «Протони»" maxlength="30"></label>
+<button id="go">Почати квест ▶</button></p>
+</div>
+
+<div id="game" hidden>
+<div class="card">
+<div class="bar"><b id="tn"></b><span>⏱ <b id="tm">00:00</b> · штраф: <b id="pn">0</b> с</span></div>
+<div class="prog" style="margin:8px 0"><i id="pb"></i></div>
+<div class="tiles" id="rw"></div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="card" id="st"></div>
+<details class="card"><summary><b>Періодична таблиця (підказка)</b></summary><div class="sc" id="pt"></div></details>
+</div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const norm=s=>String(s).toLowerCase().replace(/ґ/g,'г').replace(/[’'`ʼ]/g,'').replace(/\s+/g,' ').trim();
+const sub=f=>f.replace(/(\d+)/g,'<sub>$1</sub>');
+const inp=(a,w=120,extra='')=>`<input data-ans="${a}" style="width:${w}px" autocomplete="off" ${extra}>`;
+
+// ---- Stage data
+const S1=[["H","Гідроген"],["O","Оксиген"],["Al","Алюміній"],["Fe","Ферум"],["C","Карбон"],["Si","Силіцій"],["Ca","Кальцій"],["Na","Натрій"],["Cl","Хлор"],["N","Нітроген"],["He","Гелій"]];
+const T2=["порядковий номер","символ елемента","назва елемента","відносна атомна маса","розподіл електронів за енергетичними рівнями"];
+const S2=[["а","6 (угорі ліворуч)",0],["б","C (великими літерами)",1],["в","Карбон",2],["г","12,011 (унизу)",3],["д","2 і 4 (праворуч угорі)",4]];
+const T3=["ядро","протон","нейтрон","електрон"];
+const S3=[["Центр атома, де розташовані протони й нейтрони",0],["Позитивна частинка в центрі атома",1],["Частинка в центрі атома, що не має заряду",2],["Негативна частинка, що рухається навколо ядра",3]];
+// name, symbol, N, A, p, n, e, given-mask(sym,N,A,p,n,e)
+const S4=[["Карбон","C",6,12,6,6,6,"011100"],["Гелій","He",2,4,2,2,2,"101000"],["Натрій","Na",11,23,11,12,11,"111000"],["Ферум","Fe",26,56,26,30,26,"110010"],["Нітроген","N",7,14,7,7,7,"011000"],["Арґентум","Ag",47,108,47,61,47,"111010"],["Оксиген","O",8,16,8,8,8,"011010"]];
+const S5=[["C6H12O6",24,"C,H,O"],["NaCl",2,"Na,Cl"],["C4H10",14,"C,H"],["CaCO3",5,"Ca,C,O"],["C2H5OH",9,"C,H,O"],["HCl",2,"H,Cl"],["Fe2O3",5,"Fe,O"],["SO2",3,"S,O"],["CH4",5,"C,H"],["NH3",4,"N,H"]];
+const S6=[["Найменша частинка речовини","атом"],["Вид атомів з однаковим зарядом ядра","хімічний елемент|елемент"],["Частинка речовини, що складається з атомів","молекула"],["Хімічне перетворення","хімічна реакція|реакція"],["Спосіб запису складу речовини символами і цифрами","хімічна формула|формула"],["Стовпчик хімічних елементів у періодичній таблиці","група"],["Позитивна частинка в центрі атома","протон"],["Частинка в центрі атома, що не має заряду","нейтрон"],["Частинка в атомі, що рухається навколо ядра","електрон"],["Місце в атомі, де розташовані протони й нейтрони","ядро"],["Горизонтальний ряд хімічних елементів у таблиці","період"]];
+const GRID=["НЬГНЛЛЕПАЕ","ЕРРВОВЛЕТЛ","ЙЕУРСЕЕРОЕ","ТАПЕУВКІММ","РКАПРОТОНЕ","ОЦРСМНРДХН","НІОІВДОНВТ","ЦЯДРОПНДКЕ","ФНМОЛЕКУЛА","СЛФОРМУЛАН"];
+
+const sel=(ans,opts)=>`<select data-ans="${ans}"><option value="">— обери —</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
+
+const STAGES=[
+{n:"I",t:"Пригадуємо хімічні символи",sym:"Ti",hint:"Назви пишіть українською, наприклад «Гідроген». Таблиця — унизу сторінки.",
+ h:()=>`<p>Запиши назви хімічних елементів за їхніми символами.</p><div class="g">${S1.map(([s,n])=>`<label><b style="min-width:30px">${s}</b>${inp(n)}</label>`).join('')}</div>`},
+{n:"II",t:"Що записано в періодичній таблиці?",sym:"Ta",hint:"Порядковий номер — ціле число, відносна атомна маса — дробове.",
+ h:()=>`<p>Подивись на клітинку елемента Карбон і познач, що означає кожна позначка.</p>
+ <p><span class="elc"><small>6 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2/4</small><br><b style="font-size:1.8rem">C</b><br>Карбон<br><small>12,011</small></span></p>
+ <div class="cm">${S2.map(([l,d,a])=>`<div class="r"><span><b>${l})</b> ${d}</span>${sel(T2[a],T2)}</div>`).join('')}</div>`},
+{n:"III",t:"З яких частинок складається атом?",sym:"N",hint:"Протони й нейтрони разом утворюють ядро.",
+ h:()=>`<p>Визнач складники атома за описом.</p><div class="cm">${S3.map(([d,a])=>`<div class="r"><span>${d}</span>${sel(T3[a],T3)}</div>`).join('')}</div>
+ <p class="mut">Згадай: кількість протонів = порядковий номер; нейтрони = відносна атомна маса − порядковий номер.</p>`},
+{n:"IV",t:"Визначаємо кількість протонів, нейтронів і електронів",sym:"Ne",hint:"p = порядковий номер, e = p, n = A − p. Для Феруму A = 56.",
+ h:()=>`<p>Доповни таблицю.</p><div class="sc"><table><tr><th>Елемент</th><th>Символ</th><th>Пор. №</th><th>Відн. атомна маса</th><th>Протони</th><th>Нейтрони</th><th>Електрони</th></tr>${S4.map(r=>`<tr><td>${r[0]}</td>${[1,2,3,4,5,6].map(i=>r[7][i-1]==="1"?`<td>${r[i]}</td>`:`<td>${inp(r[i],i===1?55:62)}</td>`).join('')}</tr>`).join('')}</table></div>`},
+{n:"V",t:"Загадки хімічної формули",sym:"O",hint:"Склад: перелічи символи елементів через кому. Індекс і цифра перед символом — це кількість атомів: у C6H12O6 6+12+6.",
+ h:()=>`<p>Порахуй загальну кількість атомів і запиши якісний склад (символи елементів через кому).</p><div class="sc"><table><tr><th>Формула</th><th>Загальна кількість атомів</th><th>Якісний склад</th></tr>${S5.map(([f,n,c])=>`<tr><td><b>${sub(f)}</b></td><td>${inp(n,60)}</td><td>${inp(c,110,'data-set="1"')}</td></tr>`).join('')}</table></div>`},
+{n:"VI",t:"Розгадай філворд",sym:"N",hint:"Слова у філворді шукай по горизонталі, вертикалі й діагоналі. Відповідь — одне слово (або два).",
+ h:()=>`<p>Прочитай описи й знайди терміни. Таблиця літер допоможе перевірити себе.</p>
+ <table class="ws">${GRID.map(r=>`<tr>${[...r].map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>
+ <div class="cm">${S6.map(([d,a])=>`<div class="r"><span>${d}</span>${inp(a,170)}</div>`).join('')}</div>`}
+];
+const FIN={n:"VII",t:"Склади фразу із символів"};
+
+// ---- State
+let cur=0,done=[],pen=0,t0=0,timer,built=[],finished=false;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const elapsed=()=>Math.floor((Date.now()-t0)/1000)+pen;
+
+$('#go').onclick=()=>{
+  $('#tn').textContent='Команда «'+($('#team').value.trim()||'Хіміки')+'»';
+  $('#intro').hidden=true;$('#game').hidden=false;t0=Date.now();
+  timer=setInterval(()=>{$('#tm').textContent=fmt(elapsed())},500);
+  render();
+};
+
+function render(){
+  const n=STAGES.length;
+  $('#tabs').innerHTML=[...STAGES,FIN].map((s,i)=>`<button class="${i===cur?'on':''} ${done[i]?'dn':''}" ${i>0&&!done[i-1]?'disabled':''} onclick="go(${i})">${done[i]?'✓ ':''}${s.n}</button>`).join('');
+  $('#rw').innerHTML=STAGES.map((s,i)=>done[i]?`<div class="t pop">${s.sym}</div>`:`<div class="t e">?</div>`).join('');
+  $('#pb').style.width=(done.filter(Boolean).length/(n+1)*100)+'%';
+  $('#pn').textContent=pen;
+  const el=$('#st');
+  if(cur<n){const s=STAGES[cur];
+    el.innerHTML=`<h2>${s.n} етап. ${s.t}</h2>${s.h()}<div class="msg" id="msg"></div>
+    <button id="ck">Перевірити</button> <button class="sec" id="hn">💡 Підказка (+20 с)</button>
+    ${done[cur]&&cur<n?'':''}`;
+    $('#ck').onclick=check;$('#hn').onclick=()=>{pen+=20;$('#pn').textContent=pen;$('#msg').className='msg';$('#msg').textContent='💡 '+s.hint};
+    if(done[cur]){fill();}
+  } else finalStage();
+  $('#st').querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{i.className=''}));
+}
+function fill(){document.querySelectorAll('[data-ans]').forEach(e=>{e.value=e.dataset.ans.split('|')[0];e.className='ok';e.disabled=true});$('#ck').disabled=true;
+  $('#msg').className='msg ok';$('#msg').innerHTML=`✅ Етап пройдено! Символ <b>${STAGES[cur].sym}</b> — у твоїй колекції. `;
+  const b=document.createElement('button');b.textContent='Далі ▶';b.onclick=()=>go(cur+1);$('#msg').appendChild(b)}
+function go(i){cur=i;render();scrollTo({top:0,behavior:'smooth'})}
+function check(){
+  let bad=0;
+  document.querySelectorAll('#st [data-ans]').forEach(e=>{
+    let ok;
+    if(e.dataset.set){const a=e.dataset.ans.split(',').map(norm).sort().join(),b=e.value.split(/[^A-Za-z]+/).filter(Boolean).map(norm).sort().join();ok=a===b}
+    else ok=e.dataset.ans.split('|').some(a=>norm(a)===norm(e.value));
+    e.className=ok?'ok':'bad';if(!ok)bad++;
+  });
+  const m=$('#msg');
+  if(bad){pen+=10;$('#pn').textContent=pen;m.className='msg bad';m.textContent=`Є помилки: ${bad}. Виправ позначені червоним (+10 с штрафу).`}
+  else{done[cur]=true;render()}
+}
+// ---- Final stage
+function finalStage(){
+  const el=$('#st');
+  el.innerHTML=`<h2>VII етап. Склади фразу із символів</h2>
+  <p>Склади слова з символів хімічних елементів, які ти зібрав / зібрала. Використай усі 6 символів.<br>
+  <span class="mut">Підказка: перше слово — газ, що світиться у рекламних вивісках; друге — слово про велетнів із давньогрецьких міфів (і найбільший супутник Сатурна).</span></p>
+  <p class="mut">Твоя фраза:</p><div class="tiles" id="bt"></div>
+  <p class="mut">Доступні символи (натискай):</p><div class="tiles" id="av"></div>
+  <div class="msg" id="msg"></div>
+  <button id="ck">Перевірити</button> <button class="sec" id="un">↩ Скасувати</button> <button class="sec" id="sp">Пробіл між словами</button>`;
+  const syms=STAGES.map(s=>s.sym);
+  const draw=()=>{
+    $('#bt').innerHTML=built.map(b=>b==='_'?'<div style="width:20px"></div>':`<div class="t">${syms[b]}</div>`).join('')||'<span class="mut">(порожньо)</span>';
+    $('#av').innerHTML=syms.map((s,i)=>built.includes(i)?'':`<button class="t" style="cursor:pointer" data-i="${i}">${s}</button>`).join('');
+    $('#av').querySelectorAll('button').forEach(b=>b.onclick=()=>{built.push(+b.dataset.i);draw()});
+  };
+  draw();
+  $('#un').onclick=()=>{built.pop();draw()};
+  $('#sp').onclick=()=>{if(built.length&&built[built.length-1]!=='_'){built.push('_');draw()}};
+  $('#ck').onclick=()=>{
+    const w=built.filter(b=>b!=='_').map(b=>syms[b]).join(''),words=built.join(',').split(',_,').map(x=>x.split(',').filter(y=>y!=='_').map(i=>syms[i]).join('')).filter(Boolean).sort().join(' ');
+    const m=$('#msg');
+    if(w.length===syms.join('').length&&words==='NeON TiTaN'){
+      done[6]=true;finished=true;clearInterval(timer);$('#pb').style.width='100%';
+      m.className='msg ok';
+      m.innerHTML=`🏆 Вітаємо! Фраза: <b>NeON TiTaN</b> (неон — титан). Квест пройдено за <b>${fmt(elapsed())}</b> (штраф: ${pen} с). Покажіть результат учителю / вчительці!`;
+      $('#ck').disabled=true;$('#tabs').querySelectorAll('button')[6].className='on dn';
+    } else {pen+=10;$('#pn').textContent=pen;m.className='msg bad';m.textContent='Поки що не те. Потрібно два слова з усіх шести символів (+10 с).'}
+  };
+}
+// ---- Periodic table (compact)
+(function(){
+  const E="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe".split(' ');
+  const A=[1.01,4.00,6.94,9.01,10.81,12.01,14.01,16.00,19.00,20.18,23.00,24.31,26.98,28.09,30.97,32.06,35.45,39.95,39.10,40.08,44.96,47.87,50.94,52.00,54.94,55.85,58.93,58.69,63.55,65.38,69.72,72.63,74.92,78.96,79.90,83.80,85.47,87.62,88.91,91.22,92.91,95.95,97.91,101.07,102.91,106.42,107.87,112.41,114.82,118.71,121.76,127.60,126.90,131.29];
+  const col=n=>[1,3,11,19,37].includes(n)||[4,12,20,38].includes(n)?'#f4a6a6':(n==2||n==10||n==18||n==36||n==54)?'#f7c58b':'#fff3a0';
+  let h='<p class="mut" style="font-size:.85rem">Елементи 1–54 (номер, символ, відносна атомна маса)</p><table style="font-size:.78rem"><tr>';
+  E.forEach((e,i)=>{h+=`<td style="background:${i<2||i==9||i==17||i==35||i==53?'#f7c58b':'#fff3a0'};color:#222;min-width:62px"><small>${i+1}</small> <b>${e}</b><br>${A[i].toFixed(2)}</td>`;if((i+1)%9===0)h+='</tr><tr>'});
+  $('#pt').innerHTML=h+'</tr></table>';
+})();
+</script>
+</body>
+</html>
