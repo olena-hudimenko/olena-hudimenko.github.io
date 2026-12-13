@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Правознавство 9 клас — спрощена версія: гроші, покупки, робота</title>
+<meta name="claude:search" content="Спрощена покрокова практична з правознавства для 9 класу з короткими реченнями, підказками й великим шрифтом: власність неповнолітніх, права покупця, робота підлітків. Шість простих задач з одним питанням на екрані.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbf8f1;--fg:#1c2230;--card:#fff;--ac:#2557c7;--bd:#cfd6e4;--ok:#d9f2e1;--okb:#237a4b;--wr:#fff0d6;--wrb:#b86e00;--mut:#505a70;--fs:19px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a26;--fg:#eef1f8;--card:#1f2637;--ac:#9ab9ff;--bd:#394261;--ok:#173b28;--okb:#6fd49b;--wr:#3d2f12;--wrb:#ffbf5e;--mut:#a3aec8}}
+:root[data-theme="dark"]{--bg:#151a26;--fg:#eef1f8;--card:#1f2637;--ac:#9ab9ff;--bd:#394261;--ok:#173b28;--okb:#6fd49b;--wr:#3d2f12;--wrb:#ffbf5e;--mut:#a3aec8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.3em;margin:.2em 0}h2{font-size:1.2em;margin:.2em 0 .6em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top button{font:inherit;font-size:.8em;padding:4px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.bar{height:10px;background:var(--bd);border-radius:6px;margin:10px 0}.bar i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+.card p,.card li{margin:.5em 0}ul{padding-left:1.1em;list-style:none}
+.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:14px;font:inherit;color:var(--fg);background:var(--card);border:2px solid var(--bd);border-radius:12px;cursor:pointer}
+.opt.ok{background:var(--ok);border-color:var(--okb)}.opt.no{background:var(--wr);border-color:var(--wrb)}
+.nav{display:flex;gap:10px;margin-top:12px}
+.nav button,.hint{font:inherit;padding:12px 18px;border-radius:12px;border:2px solid var(--ac);background:var(--ac);color:var(--bg);cursor:pointer}
+.nav button.sec,.hint{background:transparent;color:var(--ac)}
+.nav button:disabled{opacity:.4;cursor:default}
+.msg{margin-top:10px;font-weight:600}.mut{color:var(--mut);font-size:.85em}
+a{color:var(--ac)}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>⚖️ Право в житті підлітка</h1><button id="fs" type="button">Аа Більший шрифт</button></div>
+<div class="bar"><i id="pb" style="width:0"></i></div>
+<div class="mut" id="st"></div>
+<div id="v"></div>
+<div class="nav"><button class="sec" id="bk" type="button">← Назад</button><button id="nx" type="button">Далі →</button></div>
+</main>
+<script>
+const P=[
+{h:'Привіт! Що ми робимо?',w:'<ul><li>📘 Спочатку читаємо коротко, що важливо.</li><li>❓ Потім відповідаємо на питання про життя підлітків.</li><li>💡 Є підказка. Помилятися можна — спробуй ще раз.</li></ul><p>Усе про три теми: <b>свої гроші</b>, <b>покупки</b>, <b>перша робота</b>.</p>'},
+{h:'1. Свої гроші та майно',w:'<ul><li>🧒 <b>До 14 років:</b> дрібні покупки (булочка, зошит).</li><li>🧑 <b>14–18 років:</b> зароблені гроші та стипендію витрачаєш <b>сам</b>.</li><li>🏠 Квартира, машина: потрібні <b>згода батьків</b> і <b>нотаріус</b>.</li><li>🏠 Продати квартиру підлітка: ще й <b>дозвіл органу опіки</b>.</li></ul><p class="mut">Закон: Цивільний кодекс, ст. 31, 32; Сімейний кодекс, ст. 177.<br>Нотаріус — працівник, що офіційно засвідчує документ. Орган опіки — служба, що захищає права дітей.</p>'},
+{q:'Данилові 15 років. Улітку він працював і заробив 9 000 грн. Хоче купити ноутбук за 7 000 грн. Мама проти. Чи може Данило купити сам?',o:[['Ні, мама має дозволити',0],['Так, це його зароблені гроші',1]],e:'Так. Свій заробіток підліток від 14 років витрачає сам (ст. 32 ЦК).',t:'Згадай: хто витрачає зароблені гроші?'},
+{q:'Соломії 16 років. Бабуся дарує їй квартиру. Що потрібно, щоб Соломія її прийняла?',o:[['Нічого, вона зробить усе сама',0],['Згода батьків і нотаріус',1],['Рішення суду',0]],e:'Так. Квартира — це нотаріус і згода батьків. Дозвіл органу опіки на подарунок не потрібен (закон 2026 року). А от продати цю квартиру потім можна лише з дозволом органу опіки.',t:'Квартира — важлива річ. Хто має допомогти?'},
+{h:'2. Покупки й права покупця',w:'<ul><li>🛍️ Товар хороший, але не підійшов (колір, розмір): <b>14 днів</b> на обмін.</li><li>🧾 Потрібні: чек, бирки, товар <b>не носили</b>.</li><li>🔧 Товар зламався: гарантія — <b>ремонт</b>, заміна або гроші.</li><li>✍️ Скаргу (претензію) пишуть <b>на папері</b>.</li><li>👦 Дрібні покупки підліток робить сам. Вік не причина відмовити.</li></ul><p class="mut">Закон: «Про захист прав споживачів», ст. 8, 9.</p>'},
+{q:'Маркові 15 років. Він купив кросівки. Через 5 днів зрозумів, що колір не подобається. Чек і бирки є. Продавець каже: «Ти ще малий, не повернемо». Чи правий продавець?',o:[['Так, бо Марко неповнолітній',0],['Ні, обмін можна протягом 14 днів',1]],e:'Ні. Вік не заважає. Є 14 днів на обмін (ст. 9 Закону).',t:'Скільки днів на обмін гарного товару?'},
+{q:'Олег купив смартфон з гарантією 12 місяців. На 20-й день зламався екран. Магазин каже: «Тільки 14 днів, до побачення». Що правильно?',o:[['Нічого не зробиш',0],['Написати претензію: ремонт за гарантією',1],['Купити новий телефон',0]],e:'Так. 14 днів — це для хорошого товару. Зламаний телефон має гарантія: ремонт, заміна або гроші (ст. 8). За кожен день затримки ремонту — штраф 1% ціни.',t:'Телефон зламався. Яка в нього є гарантія?'},
+{h:'3. Перша робота',w:'<ul><li>🚫 До 14 років працювати <b>не можна</b>.</li><li>👦 <b>15 років:</b> можна, якщо <b>один із батьків згоден</b>.</li><li>⏱️ 15–16 років: <b>до 24 годин</b> на тиждень. 16–18 років: до 36 годин.</li><li>📄 Договір — <b>письмовий</b>. Потрібен <b>медогляд</b>.</li><li>🌙 Вночі й у вихідні — <b>не можна</b>.</li><li>🏖️ Відпустка — <b>31 день</b>.</li><li>🛡️ Звільнити підлітка можна лише зі згодою служби у справах дітей.</li></ul><p class="mut">Закон: Кодекс законів про працю, ст. 24, 51, 75, 188, 191, 192, 198.</p>'},
+{q:'Максимові 15 років. Він хоче влітку працювати на кухні в кафе. Що дозволено?',o:[['40 годин на тиждень, зміни до ночі',0],['До 24 годин на тиждень, письмовий договір, згода одного з батьків',1],['Працювати без договору, «за слово»',0]],e:'Так. У 15 років: до 24 годин, письмовий договір і згода одного з батьків (ст. 24, 51, 188 КЗпП). Ночі й вихідні заборонені.',t:'Скільки годин на тиждень можна у 15 років?'},
+{q:'Ірині 17 років, вона працює касиром. Скільки днів відпустки їй належить?',o:[['14 днів',0],['31 календарний день',1],['7 днів',0]],e:'Так. Працівникам до 18 років — 31 календарний день (ст. 75 КЗпП). Відпустку можна взяти за заявою вже в перший рік.',t:'Дорослі мають менше. Підліткам — більше, майже місяць.'}
+];
+const Q=P.filter(p=>p.q).length;let i=0,score=0,tries={};
+const v=document.getElementById('v'),nx=document.getElementById('nx'),bk=document.getElementById('bk');
+function show(){
+const p=P[i]||{};nx.disabled=false;document.getElementById('pb').style.width=Math.round(100*i/P.length)+'%';
+document.getElementById('st').textContent=i<P.length?'Крок '+(i+1)+' з '+P.length:'Готово';
+bk.disabled=i===0;nx.textContent=i<P.length-1?'Далі →':(i===P.length-1?'Завершити ✔':'Почати знову');
+if(i>=P.length){v.innerHTML='<div class="card"><h2>🎉 Молодець!</h2><p>З першої спроби правильно: <b>'+score+' з '+Q+'</b>.</p><p>Ти знаєш: свої гроші, права покупця, правила першої роботи.</p><p class="mut">Тексти законів:<br><a href="https://zakon.rada.gov.ua/laws/show/435-15" target="_blank" rel="noopener">Цивільний кодекс</a> · <a href="https://zakon.rada.gov.ua/laws/show/2947-14" target="_blank" rel="noopener">Сімейний кодекс</a> · <a href="https://zakon.rada.gov.ua/laws/show/1023-12" target="_blank" rel="noopener">Закон про захист прав споживачів</a> · <a href="https://zakon.rada.gov.ua/laws/show/322-08" target="_blank" rel="noopener">Кодекс законів про працю</a></p></div>';return}
+if(p.w){v.innerHTML='<div class="card"><h2>'+p.h+'</h2>'+p.w+'</div>';return}
+if(p.h===undefined&&!p.q){return}
+let h='<div class="card"><p><b>'+p.q+'</b></p>';
+p.o.forEach((o,k)=>{h+='<button type="button" class="opt" data-k="'+k+'">'+o[0]+'</button>'});
+h+='<button type="button" class="hint">💡 Підказка</button><div class="msg" id="m"></div></div>';v.innerHTML=h;
+nx.disabled=!(p.done);
+if(p.done){v.querySelectorAll('.opt')[p.o.findIndex(o=>o[1])].classList.add('ok');document.getElementById('m').textContent='✅ '+p.e}
+}
+v.addEventListener('click',e=>{
+const p=P[i];
+if(e.target.closest('.hint')){document.getElementById('m').textContent='💡 '+p.t;return}
+const b=e.target.closest('.opt');if(!b||p.done)return;
+const k=+b.dataset.k,m=document.getElementById('m');
+tries[i]=(tries[i]||0)+1;
+if(p.o[k][1]){b.classList.add('ok');p.done=1;if(tries[i]===1)score++;m.textContent='✅ '+p.e;nx.disabled=false}
+else{b.classList.add('no');m.textContent='🙂 Майже. Спробуй ще раз або натисни «Підказка».'}
+});
+nx.onclick=()=>{i=i>=P.length?0:i+1;if(i===0){score=0;tries={};P.forEach(x=>delete x.done)}show();window.scrollTo(0,0)};
+bk.onclick=()=>{if(i>0){i--;show()}};
+let big=0;document.getElementById('fs').onclick=()=>{big=!big;document.documentElement.style.setProperty('--fs',big?'23px':'19px')};
+show();
+</script>
+</body>
+</html>
