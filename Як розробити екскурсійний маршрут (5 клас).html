@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Як розробити екскурсійний маршрут</title>
+<meta name="claude:search" content="Інтерактивний урок історії для 5 класу (програма «Інтелект України»): як придумати й спланувати невелику екскурсію рідним містом чи селом. Шість кроків, два тренувальні завдання та конструктор власного маршруту з перевіркою часу й безпеки. Схожий на шкільну краєзнавчу практичну роботу.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marmelad&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f1;--card:#fff;--ink:#1d2a36;--mute:#4f5e6b;--line:#d3dbd1;--route:#e3a008;--ok:#2a7550;--okbg:#e0f0e7;--bad:#b3382b;--badbg:#f8e2de;--blue:#1f5f8b;--bluebg:#e2edf5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b21;--card:#1d262e;--ink:#e8edf1;--mute:#a5b2bd;--line:#33404b;--route:#f0b429;--ok:#6cc79a;--okbg:#1c3529;--bad:#f08a7e;--badbg:#3b2220;--blue:#8cc2ea;--bluebg:#1b2f40}}
+:root[data-theme="dark"]{--bg:#141b21;--card:#1d262e;--ink:#e8edf1;--mute:#a5b2bd;--line:#33404b;--route:#f0b429;--ok:#6cc79a;--okbg:#1c3529;--bad:#f08a7e;--badbg:#3b2220;--blue:#8cc2ea;--bluebg:#1b2f40}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Source Sans 3","Segoe UI",Arial,sans-serif}
+main{max-width:780px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3,h4{font-family:Marmelad,"Trebuchet MS",sans-serif;font-weight:400;line-height:1.2;margin:0 0 .4em}
+h1{font-size:2.3rem}
+h2{font-size:1.6rem;margin-top:2.2em}
+h3{font-size:1.25rem}
+p{margin:.4em 0 .8em}
+.sub{color:var(--mute);margin:0 0 .5em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.hero svg{width:100%;height:auto;display:block;margin:6px 0 0}
+.goals{margin:.3em 0 0;padding-left:1.2em}
+.goals li{margin:.2em 0}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0}
+dl div{background:var(--bluebg);border-radius:10px;padding:10px 12px}
+dt{font-weight:700;color:var(--blue)}
+dd{margin:.1em 0 0}
+ol.steps{list-style:none;counter-reset:s;margin:1em 0 0 14px;padding:0;border-left:4px dotted var(--route)}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 22px 30px}
+ol.steps>li::before{content:counter(s);position:absolute;left:-17px;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--route);color:#1d2a36;font-weight:700;display:grid;place-items:center}
+.ex{background:var(--okbg);border-radius:10px;padding:8px 12px;margin-top:6px;font-size:.95rem}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.three .card{margin:0}
+.three h3{color:var(--blue)}
+.three ul{margin:0;padding-left:1.1em}
+button{font:inherit;cursor:pointer;border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;padding:8px 14px;margin:4px 6px 4px 0;text-align:left}
+button:hover{background:var(--bluebg)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+button:disabled{cursor:default;opacity:.7}
+.msg{min-height:1.6em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+#done{margin:.6em 0 0;padding-left:1.4em}
+#done li{background:var(--okbg);border-radius:8px;padding:6px 10px;margin:4px 0}
+.q{border-top:1px solid var(--line);padding:10px 0}
+.q:first-child{border-top:0}
+.q p{margin:.2em 0}
+.why{font-size:.95rem;font-weight:600}
+.q.ok .why{color:var(--ok)}.q.bad .why{color:var(--bad)}
+.stop{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.stop h4{grid-column:1/-1;margin:0;font-size:1.05rem}
+.stop .w{grid-column:1/-1}
+label{display:block;font-size:.9rem;color:var(--mute)}
+input[type=text],input[type=number]{display:block;width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin-top:2px}
+.nums{display:flex;gap:12px}.nums label{flex:1}
+@media (max-width:560px){.stop{grid-template-columns:1fr}}
+#checks{list-style:none;padding:0;margin:.5em 0}
+#checks li{padding:4px 0 4px 30px;position:relative}
+#checks li::before{content:"○";position:absolute;left:4px;color:var(--mute)}
+#checks li.ok::before{content:"✔";color:var(--ok);font-weight:700}
+#checks li.ok{color:var(--ok)}
+.chk label{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:1rem;margin:4px 0}
+.chk input{margin-top:6px}
+textarea{width:100%;min-height:200px;font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+details.t{margin-top:2em}
+details.t summary{cursor:pointer;font-family:Marmelad,sans-serif;font-size:1.3rem}
+details.t li{margin:.3em 0}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<p class="sub">5 клас · Історія · «Інтелект України»</p>
+<h1>Як розробити екскурсійний маршрут</h1>
+<svg viewBox="0 0 600 90" role="img" aria-label="Маршрут із п’яти зупинок від старту до фінішу">
+<path d="M20 62 C110 8 200 92 300 46 S490 8 580 56" fill="none" stroke="var(--route)" stroke-width="5" stroke-dasharray="9 9" stroke-linecap="round"/>
+<g fill="var(--blue)"><circle cx="20" cy="62" r="9"/><circle cx="150" cy="35" r="9"/><circle cx="300" cy="46" r="9"/><circle cx="445" cy="28" r="9"/><circle cx="580" cy="56" r="9"/></g>
+<g fill="var(--ink)" font-size="14" font-family="Source Sans 3,Arial,sans-serif" text-anchor="middle"><text x="24" y="86">старт</text><text x="578" y="86">фініш</text></g>
+</svg>
+<div class="card">
+<h3>Після уроку ти зможеш:</h3>
+<ul class="goals">
+<li>пояснити, що таке екскурсія, маршрут і зупинка;</li>
+<li>добирати об’єкти для екскурсії у своєму місті чи селі;</li>
+<li>складати маршрут із 4–5 зупинок і рахувати його тривалість;</li>
+<li>готувати коротку розповідь для кожної зупинки;</li>
+<li>перевіряти маршрут на безпеку.</li>
+</ul>
+</div>
+</header>
+
+<section>
+<h2>Слова гіда</h2>
+<dl>
+<div><dt>Екскурсія</dt><dd>Прогулянка з розповіддю про цікаві місця.</dd></div>
+<div><dt>Гід (екскурсовод)</dt><dd>Той, хто веде групу й розповідає.</dd></div>
+<div><dt>Маршрут</dt><dd>Шлях, яким іде група: від старту до фінішу.</dd></div>
+<div><dt>Зупинка</dt><dd>Місце, де група спиняється й слухає розповідь.</dd></div>
+</dl>
+</section>
+
+<section>
+<h2>Шість кроків до власного маршруту</h2>
+<ol class="steps">
+<li><h3>Обери тему</h3><p>Одна думка на весь маршрут. Саме тема перетворює прогулянку на екскурсію.</p>
+<div class="ex">Місто: «Вулиці, названі на честь людей». Село: «Як жили в нашому селі сто років тому».</div></li>
+<li><h3>Знайди об’єкти</h3><p>Об’єкт має підходити до теми й бути видимим: його можна показати рукою. Ходи, придивляйся, роби фото, записуй.</p></li>
+<li><h3>Зроби розвідку</h3><p>Дізнайся про кожен об’єкт: розпитай рідних і старших сусідів, зазирни до шкільної чи місцевої бібліотеки, музею, на сайт громади. Перевіряй факт у двох джерелах і записуй, звідки він.</p></li>
+<li><h3>Склади маршрут</h3><p>Обери 4–5 зупинок і розстав їх у порядку обходу, без зайвих повернень. Старт і фініш мають бути близько до дому чи школи. Для першої екскурсії досить 30–45 хвилин і 1–2 км. Намалюй схему на аркуші.</p></li>
+<li><h3>Підготуй розповідь</h3><p>На кожній зупинці 1–2 хвилини. Відповідай на питання: що це? коли виникло? хто з цим пов’язаний? чому це важливо? Додай одну цікавинку й одне запитання до слухачів.</p></li>
+<li><h3>Перевір і підстрахуйся</h3><p>Пройди маршрут сам і заміряй час. Обери безпечні переходи, не йди вздовж жвавої траси. Дорослий має знати, де ти. Май запасний варіант на дощ. Не заходь на чужу територію без дозволу, а біля меморіалів поводься шанобливо.</p></li>
+</ol>
+</section>
+
+<section>
+<h2>Немає музею поруч? Шукай навколо</h2>
+<div class="three">
+<div class="card"><h3>У місті</h3><ul><li>пам’ятники й таблички на будинках</li><li>назви вулиць і площ</li><li>старі двори, вокзал, ринок</li><li>парки, мости, фонтани</li></ul></div>
+<div class="card"><h3>У селі</h3><ul><li>школа, храм, будинок культури</li><li>криниця, місток, старе дерево</li><li>пам’ятник або меморіал односельцям</li><li>місце, де колись був млин чи ферма</li></ul></div>
+<div class="card"><h3>Усюди</h3><ul><li>твоя вулиця й історія її назви</li><li>двір і будинок, де ти живеш</li><li>родинні світлини та речі</li><li>віртуальний маршрут за фото й картою</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>Завдання 1. Склади кроки в правильному порядку</h2>
+<div class="card">
+<div id="pool"></div>
+<p id="hint" class="msg" aria-live="polite"></p>
+<ol id="done"></ol>
+<button type="button" id="again">Спробувати ще раз</button>
+</div>
+</section>
+
+<section>
+<h2>Завдання 2. Слушна порада чи ризик?</h2>
+<div class="card">
+<div id="qs"></div>
+<p class="msg" id="score" aria-live="polite"></p>
+</div>
+</section>
+
+<section>
+<h2>Завдання 3. Склади свій маршрут</h2>
+<p class="sub">Заповни хоча б 4 зупинки про своє місто чи село. Перевірка праворуч підкаже, чого ще бракує.</p>
+<div class="card">
+<label for="topic">Тема екскурсії<input type="text" id="topic" placeholder="Наприклад: «Історія нашої вулиці»"></label>
+<div id="rows"></div>
+<p><strong>Тривалість: <span id="total">0</span> хв</strong></p>
+<ul id="checks"></ul>
+<div class="chk">
+<label><input type="checkbox" id="c5"> Дорослий знає про маршрут, переходи безпечні</label>
+<label><input type="checkbox" id="c6"> Є запасний варіант (дощ, закрито, надто довго)</label>
+</div>
+<p class="msg" id="final" aria-live="polite"></p>
+<label for="out">Картка маршруту для друку чи надсилання вчителю</label>
+<textarea id="out" readonly></textarea>
+<button type="button" id="copy">Скопіювати картку</button> <span id="cm" class="msg"></span>
+</div>
+</section>
+
+<details class="t">
+<summary>Для вчителя: хід уроку на 45 хвилин</summary>
+<ol>
+<li>0–5 хв. Питання в чат: «Яке місце свого міста чи села ти показав би гостеві?»</li>
+<li>5–15 хв. Шість кроків і добірка «Місто, село, усюди» (демонстрація екрана, учні коментують).</li>
+<li>15–22 хв. Завдання 1: класно називаємо порядок кроків, один учень клікає.</li>
+<li>22–28 хв. Завдання 2: учні голосують у чаті «+» чи «−», пояснюють.</li>
+<li>28–40 хв. Завдання 3: кожен складає свій маршрут у конструкторі.</li>
+<li>40–45 хв. Двоє-троє учнів розповідають одну зупинку (1 хв). Підсумок.</li>
+<li>Домашнє завдання: пройти маршрут із дорослими й розповісти про одну зупинку рідним.</li>
+</ol>
+</details>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const steps=["Обрати тему","Знайти об’єкти","Зробити розвідку: знайти джерела","Скласти маршрут із зупинок","Підготувати розповіді","Перевірити маршрут і безпеку"];
+let next=0;
+const pool=$("#pool"),done=$("#done"),hint=$("#hint");
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function initOrder(){
+  next=0;pool.innerHTML="";done.innerHTML="";
+  hint.textContent="Обери крок, який треба зробити першим.";hint.className="msg";
+  let s=shuffle(steps);if(s.join()===steps.join())s.reverse();
+  s.forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>pick(b,t);pool.appendChild(b);});
+}
+function pick(b,t){
+  if(t===steps[next]){
+    const li=document.createElement("li");li.textContent=t;done.appendChild(li);b.remove();next++;
+    hint.textContent=next===steps.length?"Маршрут складено! Так працює кожен гід.":"Так! А що далі?";
+    hint.className="msg ok";
+  }else{hint.textContent="Ще рано для цього кроку. Що має бути перед ним?";hint.className="msg bad";}
+}
+$("#again").onclick=initOrder;initOrder();
+
+const Q=[
+{t:"«Зупинок буде 12, щоб розповісти про все».",good:false,why:"Забагато: група втомиться. Для першої екскурсії досить 4–5 зупинок."},
+{t:"Зупинки розташовані в порядку обходу, старт і фініш поруч.",good:true,why:"Так, без зайвих повернень маршрут економить час і сили."},
+{t:"«Піду шукати старий млин сам і нікому не скажу».",good:false,why:"Ризиковано: дорослий завжди має знати, куди ти йдеш."},
+{t:"На кожній зупинці є одна цікавинка й запитання до групи.",good:true,why:"Так, цікавинка й запитання тримають увагу слухачів."},
+{t:"«Візьму інформацію з першого сайту, що знайшовся».",good:false,why:"Ризиковано: перевір факт у двох джерелах і запиши, звідки він."},
+{t:"У мене є запасний варіант на випадок дощу.",good:true,why:"Так, добрий гід завжди має план Б."}
+];
+let sc=0,an=0;
+Q.forEach(q=>{
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML='<p class="tx"></p><div><button type="button" data-a="1">Слушна порада</button><button type="button" data-a="0">Ризиковано</button></div><p class="why"></p>';
+  d.querySelector(".tx").textContent=q.t;
+  d.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const ok=(b.dataset.a==="1")===q.good;
+    d.classList.add(ok?"ok":"bad");
+    d.querySelector(".why").textContent=(ok?"Вірно. ":"Не зовсім. ")+q.why;
+    d.querySelectorAll("button").forEach(x=>x.disabled=true);
+    an++;if(ok)sc++;
+    $("#score").textContent="Правильних відповідей: "+sc+" з "+Q.length+(an===Q.length?". Готово!":"");
+  });
+  $("#qs").appendChild(d);
+});
+
+const rows=$("#rows");
+for(let i=1;i<=5;i++){
+  const d=document.createElement("div");d.className="stop";
+  d.innerHTML='<h4>Зупинка '+i+'</h4>'+
+  '<label>Місце<input type="text" data-k="p" placeholder="Що саме показуєш"></label>'+
+  '<label>Головна думка чи цікавинка<input type="text" data-k="s" placeholder="Що розповіси"></label>'+
+  '<label class="w">Джерело (хто розповів або де прочитав)<input type="text" data-k="r" placeholder="Бабуся, музей, сайт громади…"></label>'+
+  '<div class="nums w"><label>Розповідь, хв<input type="number" data-k="t" min="0" max="10" value="2"></label><label>Дорога до наступної, хв<input type="number" data-k="w" min="0" max="30" value="5"></label></div>';
+  rows.appendChild(d);
+}
+const g=(d,k)=>d.querySelector("[data-k="+k+"]");
+function recalc(){
+  const topic=$("#topic").value.trim();
+  const st=[...rows.children].map(d=>({p:g(d,"p").value.trim(),s:g(d,"s").value.trim(),r:g(d,"r").value.trim(),t:+g(d,"t").value||0,w:+g(d,"w").value||0})).filter(x=>x.p);
+  let total=0;st.forEach((x,i)=>{total+=x.t+(i<st.length-1?x.w:0);});
+  $("#total").textContent=total;
+  const checks=[
+    [!!topic,"Є тема екскурсії"],
+    [st.length>=4,"Щонайменше 4 зупинки"],
+    [st.length>0&&st.every(x=>x.s&&x.r),"У кожної зупинки є розповідь і джерело"],
+    [total>=25&&total<=45,"Тривалість від 25 до 45 хвилин"],
+    [$("#c5").checked,"Безпека: дорослий знає, переходи безпечні"],
+    [$("#c6").checked,"Є запасний варіант"]
+  ];
+  $("#checks").innerHTML="";
+  checks.forEach(c=>{const li=document.createElement("li");li.textContent=c[1];if(c[0])li.className="ok";$("#checks").appendChild(li);});
+  const all=checks.every(c=>c[0]);
+  $("#final").textContent=all?"Маршрут готовий до екскурсії!":"Виконано "+checks.filter(c=>c[0]).length+" з "+checks.length+" перевірок.";
+  $("#final").className="msg"+(all?" ok":"");
+  $("#out").value="Екскурсійний маршрут: "+(topic||"без теми")+"\nТривалість: "+total+" хв\n\n"+
+    st.map((x,i)=>(i+1)+". "+x.p+"\n   Розповідь: "+(x.s||"—")+"\n   Джерело: "+(x.r||"—")+"\n   Час: розповідь "+x.t+" хв"+(i<st.length-1?", дорога "+x.w+" хв":"")).join("\n");
+}
+document.querySelectorAll("main input").forEach(i=>i.addEventListener("input",recalc));
+recalc();
+$("#copy").onclick=async()=>{
+  const o=$("#out");o.select();
+  try{await navigator.clipboard.writeText(o.value);$("#cm").textContent="Скопійовано";}
+  catch(e){try{document.execCommand("copy");$("#cm").textContent="Скопійовано";}catch(e2){$("#cm").textContent="Виділи текст і скопіюй вручну";}}
+};
+</script>
+</body>
+</html>
